@@ -3,6 +3,8 @@ import { existsSync } from "node:fs";
 import { defineConfig, devices } from "@playwright/test";
 
 const CI = Boolean(process.env.CI);
+// CI builds once in its build job; the browser tests then only start the build
+const PREBUILT = process.env.E2E_PREBUILT === "true";
 // Safari on Linux, which gets the effects of every system but Apple's
 const LINUX_SAFARI =
   "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.0 Safari/605.1.15";
@@ -51,7 +53,7 @@ export default defineConfig({
       reuseExistingServer: !CI,
     },
     {
-      command: `npm run build && npm run start -- --port ${PORT}`,
+      command: `${PREBUILT ? "" : "npm run build && "}npm run start -- --port ${PORT}`,
       url: `${BASE_URL}/en`,
       env: {
         OPENWEATHERMAP_API_KEY: "e2e-key",

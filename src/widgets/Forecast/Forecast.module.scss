@@ -6,39 +6,39 @@
 
 .current {
   grid-area: current;
-  animation: rise var(--duration-slow) var(--ease-spring) backwards;
+  animation: rise var(--duration-slow) var(--ease-out) backwards;
 }
 
 .hourly {
   grid-area: hourly;
-  animation: rise var(--duration-slow) var(--ease-spring) 60ms backwards;
+  animation: rise var(--duration-slow) var(--ease-out) 60ms backwards;
 }
 
 .daily {
   grid-area: daily;
-  animation: rise var(--duration-slow) var(--ease-spring) 120ms backwards;
+  animation: rise var(--duration-slow) var(--ease-out) 120ms backwards;
 }
 
 .sun {
   grid-area: sun;
-  animation: rise var(--duration-slow) var(--ease-spring) 180ms backwards;
+  animation: rise var(--duration-slow) var(--ease-out) 180ms backwards;
 }
 
 .wind {
   grid-area: wind;
-  animation: rise var(--duration-slow) var(--ease-spring) 210ms backwards;
+  animation: rise var(--duration-slow) var(--ease-out) 210ms backwards;
 }
 
 .air {
   grid-area: air;
-  animation: rise var(--duration-slow) var(--ease-spring) 240ms backwards;
+  animation: rise var(--duration-slow) var(--ease-out) 240ms backwards;
 }
 
 .details {
   @include dashboard.details;
 
   grid-area: details;
-  animation: rise var(--duration-slow) var(--ease-spring) 270ms backwards;
+  animation: rise var(--duration-slow) var(--ease-out) 270ms backwards;
 }
 
 // Cards rise into place when the forecast arrives

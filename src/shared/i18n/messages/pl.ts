@@ -9,7 +9,7 @@ export const pl: Messages = {
   "app.skip": "Przejdź do prognozy",
 
   "search.label": "Wyszukaj miasto",
-  "search.placeholder": "Wyszukaj miasto",
+  "search.placeholder": "Wyszukaj miasto…",
   "search.submit": "Szukaj",
   "search.clear": "Wyczyść",
   "search.loading": "Szukam…",

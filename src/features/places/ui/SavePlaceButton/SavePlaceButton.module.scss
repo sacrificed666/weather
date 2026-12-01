@@ -7,7 +7,7 @@
 
 .button[aria-pressed="true"] svg {
   fill: currentColor;
-  animation: pop var(--duration-slow) var(--ease-spring);
+  animation: pop var(--duration-slow) var(--ease-out);
 }
 
 // The star pops when a place is saved

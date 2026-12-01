@@ -9,7 +9,7 @@ export const nl: Messages = {
   "app.skip": "Naar de verwachting",
 
   "search.label": "Zoek een stad",
-  "search.placeholder": "Zoek een stad",
+  "search.placeholder": "Zoek een stad…",
   "search.submit": "Zoeken",
   "search.clear": "Wissen",
   "search.loading": "Zoeken…",

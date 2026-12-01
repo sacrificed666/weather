@@ -118,6 +118,7 @@ test.describe("on an Apple device", () => {
 test("switches the language and remembers it", async ({ page }) => {
   await page.goto("/en?city=Kyiv");
   await openSettings(page);
+  await page.locator("summary", { hasText: "English" }).click();
   await page.getByRole("link", { name: "Українська" }).click();
   await expect(page).toHaveURL(/\/uk\?city=Kyiv$/u);
   await expect(page.locator("html")).toHaveAttribute("lang", "uk");

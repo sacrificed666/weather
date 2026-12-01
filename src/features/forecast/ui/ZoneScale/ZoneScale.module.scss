@@ -1,0 +1,64 @@
+// The stretches of the scale, the one of the value lit
+.scale {
+  position: relative;
+  display: flex;
+  gap: 3px;
+  inline-size: 100%;
+  block-size: 0.375rem;
+}
+
+.zone {
+  flex-basis: 0;
+  min-inline-size: 4px;
+  border-radius: var(--radius-full);
+  background: rgb(var(--zone-rgb) / 0.26);
+}
+
+.here {
+  background: rgb(var(--zone-rgb));
+}
+
+// The value on the scale: a light dot ringed in its stretch's colour, sliding in
+.marker {
+  position: absolute;
+  inset-block-start: 50%;
+  inline-size: 0.75rem;
+  block-size: 0.75rem;
+  margin: -0.375rem 0 0 -0.375rem;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow:
+    0 0 0 2px rgb(var(--zone-rgb)),
+    0 1px 4px rgb(0 0 0 / 0.3);
+  animation: slide 0.9s var(--ease-out) 0.35s backwards;
+
+  @media (forced-colors: active) {
+    background: CanvasText;
+  }
+}
+
+// The dot travels from the start of the scale to the value
+@keyframes slide {
+  from {
+    inset-inline-start: 0;
+  }
+}
+
+// The colours of the stretches
+@each $tone,
+  $rgb
+    in (
+      "green": "82 196 120",
+      "amber": "246 176 64",
+      "red": "240 98 84",
+      "blue": "92 150 255",
+      "sky": "130 190 240",
+      "violet": "160 130 250",
+      "sun": "255 196 70",
+      "grey": "150 160 180"
+    )
+{
+  .scale [data-tone="#{$tone}"] {
+    --zone-rgb: #{$rgb};
+  }
+}

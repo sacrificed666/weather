@@ -6,11 +6,16 @@ import {
   daylightProgress,
   dewPointLevel,
   humidityLevel,
+  pollutantLevel,
   pressureLevel,
   progress,
   TEMPERATURE_SCALE,
   TEMPERATURE_STOPS,
+  temperatureColor,
   visibilityLevel,
+  WIND_SCALE,
+  ZONES,
+  zoneAt,
 } from "./insights";
 
 describe("insights", () => {
@@ -51,5 +56,36 @@ describe("insights", () => {
   it("spans the temperature colours over the scale", () => {
     expect(TEMPERATURE_STOPS[0].celsius).toBe(TEMPERATURE_SCALE.min);
     expect(TEMPERATURE_STOPS.at(-1)?.celsius).toBe(TEMPERATURE_SCALE.max);
+  });
+});
+
+describe("temperatureColor", () => {
+  it("takes the colour of a stop, mixes between stops and holds the ends", () => {
+    expect(temperatureColor(-10)).toBe("#5aa7ff");
+    expect(temperatureColor(-30)).toBe("#5aa7ff");
+    expect(temperatureColor(50)).toBe("#ff7a45");
+    expect(temperatureColor(10)).toBe("rgb(124 213 152)");
+  });
+});
+
+describe("pollutantLevel", () => {
+  it("gives each pollutant the index of its own band", () => {
+    expect(pollutantLevel("fineParticles", 8)).toBe(1);
+    expect(pollutantLevel("fineParticles", 10)).toBe(2);
+    expect(pollutantLevel("coarseParticles", 60)).toBe(3);
+    expect(pollutantLevel("ozone", 150)).toBe(4);
+    expect(pollutantLevel("nitrogenDioxide", 240)).toBe(5);
+  });
+});
+
+// The stretch of the wind scale a speed in meters a second falls in
+const windZone = (speed: number) => zoneAt(ZONES.wind, progress(speed, WIND_SCALE.min, WIND_SCALE.max));
+
+describe("wind zones", () => {
+  it("turns fresh past a moderate breeze and strong past a fresh one", () => {
+    expect(windZone(3)).toBe(0);
+    expect(windZone(7)).toBe(1);
+    expect(windZone(14)).toBe(2);
+    expect(windZone(40)).toBe(2);
   });
 });

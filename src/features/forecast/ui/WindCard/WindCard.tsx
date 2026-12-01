@@ -1,7 +1,8 @@
 import Card from "@/shared/ui/Card/Card";
 
-import { compassPoint } from "../../model/insights";
+import { compassPoint, progress, WIND_SCALE, ZONES } from "../../model/insights";
 import type { ForecastViewProps } from "../props";
+import ZoneScale from "../ZoneScale/ZoneScale";
 
 import styles from "./WindCard.module.scss";
 
@@ -33,14 +34,17 @@ const WindCard = ({ forecast: { current }, t, format, className }: ForecastViewP
   return (
     <Card className={className} title={t("wind.title")} icon="wind">
       <div className={styles.wind}>
-        <dl className={styles.rows}>
-          {rows.map((row) => (
-            <div key={row.label} className={styles.row}>
-              <dt>{row.label}</dt>
-              <dd>{row.value}</dd>
-            </div>
-          ))}
-        </dl>
+        <div className={styles.side}>
+          <dl className={styles.rows}>
+            {rows.map((row) => (
+              <div key={row.label} className={styles.row}>
+                <dt>{row.label}</dt>
+                <dd>{row.value}</dd>
+              </div>
+            ))}
+          </dl>
+          <ZoneScale at={progress(speed, WIND_SCALE.min, WIND_SCALE.max)} zones={ZONES.wind} />
+        </div>
         <svg className={styles.compass} viewBox="0 0 120 120" aria-hidden="true">
           <circle className={styles.dial} cx="60" cy="60" r="56" />
           {TICKS.map((angle) => (

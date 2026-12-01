@@ -2,6 +2,13 @@
 @use "@/shared/styles/skies";
 @use "@/shared/styles/tokens";
 
+// How lit a card's rim is, animated as the pointer comes and goes
+@property --rim-tone {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
 // Shared and light tokens by default
 :root {
   @include tokens.shared;
@@ -58,9 +65,12 @@
 }
 
 // No font inflation on phones
+// A tap acts at once: no double-tap zoom delay, and the press light marks it instead of grey
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
 }
 
 // Full height column with the footer at the bottom
@@ -197,4 +207,13 @@ svg {
     animation: none !important;
     transition: none !important;
   }
+}
+
+// Headings break into even lines, and paragraphs keep their last word company
+:where(h1, h2, h3, h4) {
+  text-wrap: balance;
+}
+
+:where(p, li, dd, figcaption, blockquote) {
+  text-wrap: pretty;
 }

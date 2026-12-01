@@ -20,13 +20,13 @@ const Footer = ({ t }: { t: Translate }) => (
         <span>
           {t("footer.data")}:{" "}
           <ExternalLink href="https://openweathermap.org" icon={false}>
-            OpenWeatherMap
+            <span translate="no">OpenWeatherMap</span>
           </ExternalLink>
         </span>
         <span>
           {t("footer.icons")}:{" "}
           <ExternalLink href="https://bas.dev/work/meteocons" icon={false}>
-            Meteocons
+            <span translate="no">Meteocons</span>
           </ExternalLink>
         </span>
         <ExternalLink href={SITE.repository} icon={false}>

@@ -1,5 +1,6 @@
 @use "@/shared/styles/mixins" as *;
 
+// The list opens under the field; on phones under the whole bar, as wide as it
 .search {
   position: relative;
   flex: 1 1 auto;
@@ -7,6 +8,10 @@
   max-inline-size: 34rem;
 
   @include hide-in-print;
+
+  @include below("md") {
+    position: static;
+  }
 }
 
 .field {
@@ -19,7 +24,9 @@
   padding-inline: 0.95rem 0.4rem;
   transition: box-shadow var(--duration-base) var(--ease-out);
 
+  // Typing in it: the rim takes the accent and a soft halo of it rings the field
   &:focus-within {
+    --rim-tone: 1;
     box-shadow:
       inset 0 1px 0 var(--glass-highlight),
       0 0 0 3px var(--color-accent-soft),
@@ -47,6 +54,11 @@
   font-size: 0.95rem;
   font-weight: 500;
   text-overflow: ellipsis;
+
+  // iOS zooms into a field under 16 px, so touch screens get 16 px
+  @media (pointer: coarse) {
+    font-size: 1rem;
+  }
   outline: none;
 
   &::placeholder {
@@ -73,7 +85,7 @@
   color: var(--color-text-secondary);
 
   @include hover {
-    background: var(--color-fill-strong);
+    background: var(--hover-fill);
     color: var(--color-text);
   }
 }
@@ -89,7 +101,7 @@
   gap: 0.25rem;
   padding: 0.4rem;
   transform-origin: top center;
-  animation: appear var(--duration-base) var(--ease-spring);
+  animation: appear var(--duration-base) var(--ease-out);
 
   &[hidden] {
     display: none;
@@ -143,11 +155,11 @@
   cursor: pointer;
 
   @include hover {
-    background: var(--color-fill);
+    background: var(--hover-fill);
   }
 
   &[aria-selected="true"] {
-    background: var(--color-accent-soft);
+    @include chosen;
   }
 }
 

@@ -148,23 +148,32 @@ const SettingsDialog = ({ preferences, deviceEffects }: SettingsDialogProps) => 
         <h3 className={styles.legend} id={languagesId}>
           {t("settings.language")}
         </h3>
-        <ul className={styles.grid} aria-labelledby={languagesId}>
-          {LOCALES.map((entry) => (
-            <li key={entry}>
-              <a
-                className={styles.language}
-                href={`${switchLocale(pathname, entry)}${search}`}
-                hrefLang={entry}
-                lang={entry}
-                aria-current={entry === locale ? "true" : undefined}
-                onClick={() => rememberLocale(entry)}
-              >
-                <Flag country={LOCALE_INFO[entry].flag} height={14} />
-                {LOCALE_INFO[entry].name}
-              </a>
-            </li>
-          ))}
-        </ul>
+        <details className={styles.picker}>
+          <summary className={styles.current}>
+            <Flag country={LOCALE_INFO[locale].flag} height={14} />
+            <span className={styles.currentName} lang={locale}>
+              {LOCALE_INFO[locale].name}
+            </span>
+            <Icon name="chevronDown" size={16} className={styles.chevron} />
+          </summary>
+          <ul className={styles.grid} aria-labelledby={languagesId}>
+            {LOCALES.map((entry) => (
+              <li key={entry}>
+                <a
+                  className={styles.language}
+                  href={`${switchLocale(pathname, entry)}${search}`}
+                  hrefLang={entry}
+                  lang={entry}
+                  aria-current={entry === locale ? "true" : undefined}
+                  onClick={() => rememberLocale(entry)}
+                >
+                  <Flag country={LOCALE_INFO[entry].flag} height={14} />
+                  {LOCALE_INFO[entry].name}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </details>
       </div>
     </dialog>
   );

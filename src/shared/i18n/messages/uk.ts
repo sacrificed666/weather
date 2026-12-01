@@ -9,7 +9,7 @@ export const uk: Messages = {
   "app.skip": "Перейти до прогнозу",
 
   "search.label": "Пошук міста",
-  "search.placeholder": "Знайти місто",
+  "search.placeholder": "Знайти місто…",
   "search.submit": "Шукати",
   "search.clear": "Очистити",
   "search.loading": "Шукаю…",
@@ -136,7 +136,7 @@ export const uk: Messages = {
   "error.rateLimited.title": "Забагато запитів",
   "error.rateLimited.text": "Ліміт погодного сервісу вичерпано. Спробуйте за хвилину.",
   "error.unavailable.title": "Погодний сервіс недоступний",
-  "error.unavailable.text": "Перевірте з'єднання і спробуйте ще раз.",
+  "error.unavailable.text": "Перевірте з’єднання і спробуйте ще раз.",
   "error.unexpected.title": "Щось пішло не так",
   "error.unexpected.text": "Не вдалося показати прогноз.",
   "error.reference": "Код помилки: {digest}",
@@ -146,8 +146,8 @@ export const uk: Messages = {
   "notFound.title": "Сторінку не знайдено",
   "notFound.text": "Такої сторінки немає, а от прогноз є.",
 
-  "offline.title": "Немає зв'язку",
-  "offline.message": "Ви офлайн. Прогноз оновиться, щойно з'явиться зв'язок.",
+  "offline.title": "Немає зв’язку",
+  "offline.message": "Ви офлайн. Прогноз оновиться, щойно з’явиться зв’язок.",
 
   "footer.data": "Погодні дані",
   "footer.icons": "Іконки",

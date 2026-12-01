@@ -46,6 +46,34 @@
   }
 }
 
+// Today sits on a soft accent band, like the current hour, with no lines by it
+.today {
+  position: relative;
+  isolation: isolate;
+  border-color: transparent;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0.2rem -0.5rem;
+    z-index: -1;
+    border-radius: var(--radius-in-card);
+    background: rgb(var(--accent-rgb) / 0.12);
+    box-shadow:
+      inset 0 0 0 1px rgb(var(--accent-rgb) / 0.3),
+      inset 0 1px 0 var(--glass-highlight);
+  }
+
+  .weekday {
+    color: var(--color-accent);
+    font-weight: 700;
+  }
+
+  & + .day {
+    border-color: transparent;
+  }
+}
+
 .weekday {
   overflow: hidden;
   text-overflow: ellipsis;

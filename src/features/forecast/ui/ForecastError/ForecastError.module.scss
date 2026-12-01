@@ -61,6 +61,6 @@
   text-decoration: none;
 
   @include hover {
-    background: var(--color-fill-strong);
+    background: var(--hover-fill);
   }
 }

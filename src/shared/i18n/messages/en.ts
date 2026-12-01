@@ -7,7 +7,7 @@ export const en = {
   "app.skip": "Skip to the forecast",
 
   "search.label": "Search for a city",
-  "search.placeholder": "Search for a city",
+  "search.placeholder": "Search for a city…",
   "search.submit": "Search",
   "search.clear": "Clear",
   "search.loading": "Searching…",

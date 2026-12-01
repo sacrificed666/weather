@@ -7,10 +7,16 @@
   container-type: inline-size;
 }
 
-.rows {
+// The readings over the scale of how strong the wind is
+.side {
   display: grid;
   flex: 1;
+  gap: 0.65rem;
   min-inline-size: 0;
+}
+
+.rows {
+  display: grid;
   margin: 0;
 }
 
@@ -68,9 +74,10 @@
   font-weight: 700;
 }
 
+// The arrow points the way the wind blows, in the accent
 .arrow {
-  fill: var(--color-text);
-  stroke: var(--color-text);
+  fill: var(--color-accent);
+  stroke: var(--color-accent);
   stroke-width: 2.5;
   stroke-linecap: round;
   stroke-linejoin: round;

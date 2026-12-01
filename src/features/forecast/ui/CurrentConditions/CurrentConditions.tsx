@@ -2,6 +2,7 @@ import { useId } from "react";
 
 import SavePlaceButton from "@/features/places/ui/SavePlaceButton/SavePlaceButton";
 import { cx } from "@/shared/lib/cx";
+import CountText from "@/shared/ui/CountText/CountText";
 import Flag from "@/shared/ui/Flag/Flag";
 import WeatherIcon from "@/shared/ui/WeatherIcon/WeatherIcon";
 
@@ -46,7 +47,7 @@ const CurrentConditions = ({ forecast, t, format, animated, className }: Forecas
         />
         <p className={styles.temperature}>
           <span className="visually-hidden">{t("current.title")}: </span>
-          {format.temperature(current.temperature)}
+          <CountText value={format.temperature(current.temperature)} />
         </p>
         <div className={styles.facts}>
           <p className={styles.description}>{description}</p>
