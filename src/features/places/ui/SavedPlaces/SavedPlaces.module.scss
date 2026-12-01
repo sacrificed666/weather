@@ -20,7 +20,7 @@
 }
 
 .chip {
-  @include glass(var(--radius-full), $content: true, $shadow: var(--glass-shadow-small));
+  @include glass(var(--radius-full), $shadow: var(--glass-shadow-small));
 
   display: flex;
   align-items: center;

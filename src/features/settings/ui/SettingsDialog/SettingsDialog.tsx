@@ -10,14 +10,7 @@ import Icon from "@/shared/ui/Icon/Icon";
 import SegmentedControl from "@/shared/ui/SegmentedControl/SegmentedControl";
 
 import { savePreference } from "../../model/actions";
-import {
-  themeColorFor,
-  type Effects,
-  type EffectsLevel,
-  type PreferenceName,
-  type Preferences,
-  type Theme,
-} from "../../model/preferences";
+import { themeColorFor, type PreferenceName, type Preferences, type Theme } from "../../model/preferences";
 import { publishSaving } from "../../model/saving";
 import { SETTINGS_DIALOG_ID } from "../ids";
 
@@ -41,11 +34,10 @@ const rememberLocale = (locale: Locale) => {
 
 interface SettingsDialogProps {
   preferences: Preferences;
-  deviceEffects: EffectsLevel;
 }
 
-// Settings panel: appearance, units, effects and language
-const SettingsDialog = ({ preferences, deviceEffects }: SettingsDialogProps) => {
+// Settings panel: appearance, units and language
+const SettingsDialog = ({ preferences }: SettingsDialogProps) => {
   const { locale, t } = useI18n();
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -63,10 +55,9 @@ const SettingsDialog = ({ preferences, deviceEffects }: SettingsDialogProps) => 
     publishSaving(saving);
   }, [saving]);
 
-  // Puts the page back to the saved theme and effects
+  // Puts the page back to the saved theme
   const restore = () => {
     applyTheme(preferences.theme);
-    document.documentElement.dataset.effects = preferences.effects === "auto" ? deviceEffects : preferences.effects;
   };
 
   // Saves one choice; when that fails, for example offline, the saved one returns
@@ -121,26 +112,6 @@ const SettingsDialog = ({ preferences, deviceEffects }: SettingsDialogProps) => 
         options={[
           { value: "metric", label: t("settings.units.metric") },
           { value: "imperial", label: t("settings.units.imperial") },
-        ]}
-      />
-
-      <SegmentedControl
-        label={t("settings.effects")}
-        name="effects"
-        value={current.effects}
-        description={
-          current.effects === "auto"
-            ? t("settings.effects.device", { mode: t(`settings.effects.${deviceEffects}`) })
-            : undefined
-        }
-        onChange={(value: Effects) => {
-          document.documentElement.dataset.effects = value === "auto" ? deviceEffects : value;
-          update("effects", value);
-        }}
-        options={[
-          { value: "auto", label: t("settings.effects.auto") },
-          { value: "full", label: t("settings.effects.full") },
-          { value: "reduced", label: t("settings.effects.reduced") },
         ]}
       />
 

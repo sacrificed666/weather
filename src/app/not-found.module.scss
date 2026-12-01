@@ -30,7 +30,7 @@
 }
 
 .notFound {
-  @include glass($content: true);
+  @include glass;
 
   display: grid;
   justify-items: center;

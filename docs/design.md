@@ -75,7 +75,7 @@ Wind rows wrap their value under the label when a language needs it, and the hou
 
 Each sky is a three-stop gradient plus a large radial **glow** in its accent colour. The palettes are one Sass map in `shared/styles/_skies.scss`; `sky-colors()` turns it into `--sky-top`, `--sky-middle`, `--sky-bottom` and `--sky-glow` for both themes.
 
-Textures are pure CSS gradients. Rain and snow move with `translate` on a layer taller than the screen, so the animation stays on the compositor; the glow drifts over 48 seconds. With reduced effects the sky stands still, see [Effects and performance](#-effects-and-performance). While a new city loads, the layout's base gradient shows and the new sky fades in.
+Textures are pure CSS gradients. Rain and snow move with `translate` on a layer taller than the screen, so the animation stays on the compositor; the glow drifts over 48 seconds. With reduced motion the sky stands still, see [Effects and performance](#-effects-and-performance). While a new city loads, the layout's base gradient shows and the new sky fades in.
 
 ## 🫧 Glass
 
@@ -95,13 +95,13 @@ The `glass()` mixin in `shared/styles/_mixins.scss` builds every surface from th
 }
 ```
 
-Content surfaces (cards, the saved place chips, errors and the footer) pass `$content: true`, so they drop the blur for a denser `--glass-tint-content` when the effects are reduced. Small surfaces pass a lighter `$shadow`: the saved place chips use `--glass-shadow-small`, which fits inside the padding of their scrolling row instead of being cut off at its edges.
+Small surfaces pass a lighter `$shadow`: the saved place chips use `--glass-shadow-small`, which fits inside the padding of their scrolling row instead of being cut off at its edges.
 
 The hourly forecast draws the temperature as one line through every hour: each hour draws its own piece, from halfway to the hour before, through its dot, to halfway to the next, so the pieces join into one line however far the hours scroll; the dots and the line take the colours of the daily ranges' scale (`temperatureColor`).
 
 The six detail tiles end in one kind of scale (`Metric` with `ZONES` from `features/forecast/model/insights.ts`): the range is cut into the stretches their words name, cut at the same thresholds as the words, each in its colour; the value's stretch is lit, the others step back, and a dot ringed in the stretch's colour slides to the value, as on the scale of air quality. The scale itself is `ZoneScale`, so the wind card shares it too, cut where a breeze turns fresh (5.5 m/s) and strong (10.8 m/s). Each pollutant of the air quality card is tinted in the colour of its own band on OpenWeather's index (`pollutantLevel`). Today in the daily forecast and the current hour wear the same soft accent band, and the sun path draws the day gone by from warm orange to gold with a faint glow under it. Anything that lights up under a mouse takes `--hover-fill`, a soft tint of the accent.
 
-Each card is lit in the tone of its subject, set by its icon in `Card`: the sun amber, wind teal, air quality green, humidity and precipitation blue, pressure violet, visibility and clouds a pale sky, the dew point warm and the daily forecast indigo (`--tone-*`). The tone fills a soft light in the card's top corner and the disc behind its icon; under a mouse the rim takes the tone and the glass lights up where the pointer is (`PointerGlow` writes `--pointer-x` and `--pointer-y`). Reduced effects keep the corner light and drop the pointer's.
+Each card is lit in the tone of its subject, set by its icon in `Card`: the sun amber, wind teal, air quality green, humidity and precipitation blue, pressure violet, visibility and clouds a pale sky, the dew point warm and the daily forecast indigo (`--tone-*`). The tone fills a soft light in the card's top corner and the disc behind its icon; under a mouse the rim takes the tone and the glass lights up where the pointer is (`PointerGlow` writes `--pointer-x` and `--pointer-y`).
 
 Overlays (search suggestions, the location message, settings, the offline notice) use `--glass-tint-overlay`, which is almost opaque. Chromium does not blur the contents of other glass cards behind a glass overlay, so a nearly solid overlay is the only way to keep it readable everywhere.
 
@@ -110,28 +110,9 @@ Overlays (search suggestions, the location message, settings, the offline notice
 
 ## ⚡ Effects and performance
 
-Every glass surface uses `backdrop-filter`, and the browser has to blur again whatever moves behind it. The animated sky and the animated Meteocons change pixels on every frame, so with the full effects all the glass on screen is recomputed sixty times a second even while nobody touches the page. Apple GPUs handle that easily; on many Windows and Android devices it makes scrolling and typing stutter. The **Effects** setting chooses how much of that work the page asks for:
+Every glass surface uses `backdrop-filter`, and the browser has to blur again whatever moves behind it. The animated sky and the animated Meteocons change pixels on every frame, so all the glass on screen is recomputed sixty times a second even while nobody touches the page. The app shows these full effects on every device: the drifting glow and falling rain, animated weather icons, blurred cards, controls and panels, a masked gradient rim and deep shadows. There is no lighter level to pick; reduced motion in the system stills the sky and the icons, and reduced transparency or more contrast swap the blur for a solid tint.
 
-| Level      | Sky                         | Weather icons | Glass                                        | Rims and shadows                    |
-| ---------- | --------------------------- | ------------- | -------------------------------------------- | ----------------------------------- |
-| ✨ Full    | Drifting glow, falling rain | Animated      | Blurred cards, controls and panels           | A masked gradient rim, deep shadows |
-| 🍃 Reduced | Still                       | Still         | A denser tint, no `backdrop-filter` anywhere | A one-pixel ring, short shadows     |
-
-**Auto** resolves to Full on Apple devices (`Mac`, `iPhone`, `iPad` in the `User-Agent`) and to Reduced everywhere else. The server resolves the level from the `weather-effects` cookie and the request's `User-Agent` and writes it to `<html data-effects>`, so the first byte already has the right sky and icons. The reduced tokens (`reduced-light` and `reduced-dark` in `shared/styles/_tokens.scss`) only change tints and shadows, and the `glass` mixin drops the blur and the masked rim, so every component follows without its own rules.
-
-Two changes help both levels: the page background is a fixed layer instead of `background-attachment: fixed`, which made the browser repaint the page on every scroll step, and the entrance animations of the dashboard fill only `backwards`, so the four sections give their compositing layers back once they have appeared.
-
-Measured in headless Chrome without a GPU, with the CPU slowed down four times, on a thunderstorm:
-
-| Level      | Rendering work while idle | Rasterizing while idle | Scrolling |
-| ---------- | ------------------------: | ---------------------: | --------: |
-| ✨ Full    |                ≈1100 ms/s |              ≈220 ms/s |    40 fps |
-| 🍃 Reduced |                   ≈1 ms/s |                 0 ms/s |    60 fps |
-
-Removing the remaining blur, the masks and the leftover layers from Reduced cut the compositor's work while scrolling from 212 to 118 ms per second, and the page went from 17 composited layers to 7.
-
-> [!TIP]
-> Visitors on a fast Windows or Android device can pick **Full** in the settings; visitors on an older Mac can pick **Reduced**. The choice is a cookie, so it applies before the first paint on the next visit.
+Two changes keep the frame budget: the page background is a fixed layer instead of `background-attachment: fixed`, which made the browser repaint the page on every scroll step, and the entrance animations of the dashboard fill only `backwards`, so the four sections give their compositing layers back once they have appeared.
 
 ## 🔤 Typography
 
@@ -202,7 +183,7 @@ Secondary text is 74-78 % of the text colour and tertiary text 62-64 %, tuned to
 
 ## 🖼️ Iconography
 
-- 🌦️ **Weather**: [Meteocons](https://bas.dev/work/meteocons) by Bas Milius, the filled style. The animated set is served from `public/icons/weather/`, the still set from `public/icons/weather-static/` for reduced effects and reduced motion (through a `<picture>` source with `prefers-reduced-motion: reduce`).
+- 🌦️ **Weather**: [Meteocons](https://bas.dev/work/meteocons) by Bas Milius, the filled style. The animated set is served from `public/icons/weather/`, the still set from `public/icons/weather-static/` for reduced motion (through a `<picture>` source with `prefers-reduced-motion: reduce`).
 - 🧭 **Interface**: inline SVG paths on a 24 px grid with 2 px round strokes in `shared/ui/Icon/icons.ts`, based on [Lucide](https://lucide.dev). They inherit `currentColor`.
 - 🏳️ **Flags**: [country-flag-icons](https://gitlab.com/catamphetamine/country-flag-icons) in 3:2, prerendered by the `/flags/[code]` route.
 - 📱 **App icon**: a white cloud in front of a yellow sun on a sky-blue gradient square with rounded corners (28 %) and a soft top sheen (`app/icon.svg`). The header draws it inline with `shared/ui/Logo`; `apple-icon` and the share card of every language render PNGs from the file with `next/og`.

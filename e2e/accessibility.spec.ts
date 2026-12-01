@@ -1,7 +1,7 @@
 import { AxeBuilder } from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 
-import { clippedText, KYIV, MAC_USER_AGENT, openSettings } from "./helpers";
+import { clippedText, KYIV, openSettings } from "./helpers";
 
 const PAGES = ["/en", "/uk?city=Kyiv", "/de?city=Reykjavik", "/pl?city=Bangkok", "/en?city=Atlantis", "/fr/nulle-part"];
 
@@ -34,18 +34,15 @@ test("keeps the dark theme accessible", async ({ page, context, baseURL }) => {
   expect(await violations(page)).toEqual([]);
 });
 
-test.describe("with the full effects of Apple devices", () => {
-  test.use({ userAgent: MAC_USER_AGENT });
-
-  for (const theme of ["light", "dark"]) {
-    test(`keeps the glass readable in the ${theme} theme`, async ({ page, context, baseURL }) => {
-      await context.addCookies([{ name: "weather-theme", value: theme, url: baseURL ?? "" }]);
-      await page.goto("/en?city=Reykjavik");
-      await expect(page.locator("html")).toHaveAttribute("data-effects", "full");
-      expect(await violations(page)).toEqual([]);
-    });
-  }
-});
+// The glass over a bright sky in both themes
+for (const theme of ["light", "dark"]) {
+  test(`keeps the glass over a bright sky readable in the ${theme} theme`, async ({ page, context, baseURL }) => {
+    await context.addCookies([{ name: "weather-theme", value: theme, url: baseURL ?? "" }]);
+    await page.goto("/en?city=Reykjavik");
+    await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
+    expect(await violations(page)).toEqual([]);
+  });
+}
 
 test("keeps the settings and the suggestions accessible", async ({ page }) => {
   await page.goto("/en");

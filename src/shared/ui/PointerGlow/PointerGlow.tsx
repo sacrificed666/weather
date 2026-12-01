@@ -4,7 +4,7 @@ import { useEffect } from "react";
 
 // Tells the page where the pointer is, so the glass lights up under it
 const PointerGlow = () => {
-  // Follows a mouse only, not for less motion or reduced effects
+  // Follows a mouse only, not for less motion
   useEffect(() => {
     if (!matchMedia("(hover: hover) and (pointer: fine)").matches) return;
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -12,10 +12,9 @@ const PointerGlow = () => {
     let frame = 0;
     let x = 0;
     let y = 0;
-    // One write a frame, while the effects are on
+    // One write a frame
     const paint = () => {
       frame = 0;
-      if (root.dataset.effects === "reduced") return;
       root.style.setProperty("--pointer-x", `${String(x)}px`);
       root.style.setProperty("--pointer-y", `${String(y)}px`);
     };

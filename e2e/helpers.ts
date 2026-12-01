@@ -9,11 +9,7 @@ const SAFARI_LOAD_FAILED = "TypeError: Load failed";
 const isCancelledFetch = (problem: string, host: string) =>
   problem.endsWith(" due to access control checks.") && problem.includes(`/${host}/`);
 
-// A Mac browser, which gets the full effects by default
-export const MAC_USER_AGENT =
-  "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36";
-
-// A Windows browser, which gets reduced effects by default
+// A Windows browser, to show that the effects do not depend on the device
 export const WINDOWS_USER_AGENT =
   "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36";
 

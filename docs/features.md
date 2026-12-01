@@ -26,7 +26,7 @@ The page background follows the weather in the city you are looking at:
 | ❄️ Snow         | Snow and sleet                               | Falling snow             |
 | 🌫️ Fog          | Mist, smoke, haze, dust, sand, fog and ash   | Slow bands of haze       |
 
-Each sky has a light and a dark palette, so the theme you choose is respected. With reduced motion or reduced effects the sky and the weather icons stand still.
+Each sky has a light and a dark palette, so the theme you choose is respected. With reduced motion the sky and the weather icons stand still.
 
 ## 🕒 Hourly forecast
 
@@ -74,7 +74,7 @@ The star in the current weather card saves the city. Saved places appear as chip
 
 ## ⚙️ Settings
 
-![The settings panel over a thunderstorm in Bangkok: appearance, units, effects and ten languages](./images/settings.jpg)
+![The settings panel over a thunderstorm in Bangkok: appearance, units and ten languages](./images/settings.jpg)
 
 The sliders button opens a panel (a bottom sheet on phones):
 
@@ -82,12 +82,11 @@ The sliders button opens a panel (a bottom sheet on phones):
 | ------------- | ------------------------------------------------------------------------------------------------- |
 | 🌗 Appearance | Auto (follows the system), Light, Dark. The page switches at once                                 |
 | 📏 Units      | °C, m/s, hPa, km, mm or °F, mph, inHg, mi, in                                                     |
-| ✨ Effects    | Auto (says which level this device gets), Full, Reduced. The page switches at once                |
 | 🌍 Language   | English, Українська, Čeština, Deutsch, Español, Français, Italiano, Nederlands, Polski, Português |
 
-**Full** keeps the moving sky and the animated weather icons. **Reduced** stills them and draws the cards without blur, which is much lighter for the graphics of many Windows and Android devices. **Auto** picks Full on Apple devices and Reduced everywhere else. See [Effects and performance](./design.md#-effects-and-performance) for the numbers.
+Every device gets the moving sky, the animated weather icons and the blurred glass; there is no effects setting.
 
-Theme, units and effects are saved in cookies, so the server renders the next page in the right theme, units and effects without a flash. Each language is a link to the same place in that language (`/en?city=Kyiv` → `/uk?city=Kyiv`), and the choice is remembered for addresses without a language. On the first visit the language follows your browser.
+Theme and units are saved in cookies, so the server renders the next page in the right theme and units without a flash. Each language is a link to the same place in that language (`/en?city=Kyiv` → `/uk?city=Kyiv`), and the choice is remembered for addresses without a language. On the first visit the language follows your browser.
 
 > [!TIP]
 > The theme switches the moment you choose it, before the server has saved it, so even a slow connection never shows the old colours.

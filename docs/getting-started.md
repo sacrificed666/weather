@@ -132,7 +132,7 @@ weather/
 │   ├── features/
 │   │   ├── forecast/                OpenWeatherMap orchestration, normalization, conditions; every forecast card
 │   │   ├── places/                  Places, locations in the URL, geocoding, saved and recent places; search, locate, star
-│   │   ├── settings/                Theme, units and effects in cookies, the route language, the server action; the settings panel and offline notice
+│   │   ├── settings/                Theme and units in cookies, the route language, the server action; the settings panel and offline notice
 │   │   ├── i18n/                    Ten message catalogs, locale matching, path helpers, the translator and its provider
 │   │   └── seo/                     Canonical links, social metadata, JSON-LD and the share card assets
 │   ├── shared/

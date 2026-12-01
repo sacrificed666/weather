@@ -130,14 +130,6 @@
   }
 }
 
-// Reduced effects keep the sky still
-:root[data-effects="reduced"] {
-  .glow,
-  .texture {
-    animation: none;
-  }
-}
-
 // Reduced motion keeps the sky still
 @media (prefers-reduced-motion: reduce) {
   .glow,

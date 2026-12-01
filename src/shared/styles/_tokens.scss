@@ -77,22 +77,13 @@
   --track: rgb(255 255 255 / 0.14);
 }
 
-// Denser tints and short shadows without blur, light theme
+// Denser tints and short shadows without blur, for paper
 @mixin reduced-light {
   --glass-tint: rgb(255 255 255 / 0.82);
   --glass-tint-content: rgb(255 255 255 / 0.8);
   --glass-hairline: rgb(10 18 36 / 0.08);
   --glass-shadow: 0 2px 8px -2px rgb(16 30 60 / 0.16);
   --glass-shadow-small: 0 1px 3px rgb(16 30 60 / 0.14);
-}
-
-// Denser tints and short shadows without blur, dark theme
-@mixin reduced-dark {
-  --glass-tint: rgb(16 22 40 / 0.76);
-  --glass-tint-content: rgb(14 20 38 / 0.8);
-  --glass-hairline: rgb(255 255 255 / 0.1);
-  --glass-shadow: 0 2px 8px -2px rgb(0 0 0 / 0.4);
-  --glass-shadow-small: 0 1px 3px rgb(0 0 0 / 0.35);
 }
 
 // Stronger secondary text and separators

@@ -16,7 +16,6 @@ describe("PointerGlow", () => {
     vi.useRealTimers();
     vi.unstubAllGlobals();
     document.documentElement.removeAttribute("style");
-    delete document.documentElement.dataset.effects;
   });
 
   it("tells the page where a mouse is, once a frame, and forgets when it leaves", () => {
@@ -29,10 +28,6 @@ describe("PointerGlow", () => {
     expect(root.style.getPropertyValue("--pointer-x")).toBe("40px");
     expect(root.style.getPropertyValue("--pointer-y")).toBe("30px");
     root.dispatchEvent(new PointerEvent("pointerleave"));
-    expect(root.style.getPropertyValue("--pointer-x")).toBe("");
-    root.dataset.effects = "reduced";
-    document.dispatchEvent(new PointerEvent("pointermove", { clientX: 5, clientY: 5 }));
-    vi.advanceTimersByTime(20);
     expect(root.style.getPropertyValue("--pointer-x")).toBe("");
     document.dispatchEvent(new PointerEvent("pointermove", { clientX: 6, clientY: 6 }));
     document.dispatchEvent(new PointerEvent("pointermove", { clientX: 7, clientY: 7 }));

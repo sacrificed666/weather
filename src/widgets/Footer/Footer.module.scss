@@ -5,7 +5,7 @@
 }
 
 .bar {
-  @include glass(var(--radius-lg), $content: true);
+  @include glass(var(--radius-lg));
 
   display: flex;
   flex-wrap: wrap;

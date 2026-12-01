@@ -33,11 +33,6 @@ export const es: Messages = {
   "settings.units": "Unidades",
   "settings.units.metric": "°C, m/s",
   "settings.units.imperial": "°F, mph",
-  "settings.effects": "Efectos",
-  "settings.effects.auto": "Auto",
-  "settings.effects.full": "Completos",
-  "settings.effects.reduced": "Reducidos",
-  "settings.effects.device": "En este dispositivo: {mode}",
   "settings.language": "Idioma",
   "settings.close": "Cerrar",
 

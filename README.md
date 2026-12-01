@@ -21,7 +21,7 @@ The weather for any city in the world on one calm, glassy screen: what it is lik
 - 🔎 **Search and location**: suggestions in any language (`Lviv`, `Львів`, `Lemberg`), full keyboard control, recent searches and **Use my location**
 - ⭐ **Saved places**: star a city to pin it above the forecast, named in your language and never twice, and switch between your places in one tap
 - 🌍 **Ten languages**: English, Ukrainian, Czech, German, Spanish, French, Italian, Dutch, Polish and Portuguese, each under its own address, including the weather descriptions and place names
-- ⚙️ **Your way**: light, dark or automatic theme, metric (°C, m/s, hPa) or imperial (°F, mph, inHg) units and full or reduced effects, rendered by the server without a flash
+- ⚙️ **Your way**: light, dark or automatic theme, metric (°C, m/s, hPa) or imperial (°F, mph, inHg) units, rendered by the server without a flash
 - ♿ **Accessible**: landmarks, a skip link, live regions, a real combobox, reflow down to 320 px and support for reduced motion, reduced transparency, more contrast and forced colours, checked with axe in every build
 - 🔎 **Search-friendly**: canonical and `hreflang` links, a share card per language, a sitemap, robots rules and JSON-LD with the place of every forecast
 - ⚡ **Fast**: server components, a 10-minute shared cache for OpenWeatherMap responses, a streamed dashboard and a Lighthouse budget in CI
@@ -110,7 +110,6 @@ docker compose -f compose.yaml -f docker/development.yaml up --watch   # or: mak
 
 - 🔑 **A free API key is enough.** When the key does not include the daily forecast, the week is built from the free 5-day / 3-hour forecast instead.
 - 🔒 **Nothing is tracked.** Preferences are four cookies, saved places stay in your browser, and the browser only talks to the app itself.
-- 🐢 **Effects follow the device.** Windows and Android get flat glass without blur and a still sky by default; **Settings → Effects → Full** brings the blur and the motion back.
 - 🗃️ **Weather is cached for 10 minutes** on the server, so many visitors of one city cost one request.
 
 > [!IMPORTANT]
