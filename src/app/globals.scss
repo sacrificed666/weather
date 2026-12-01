@@ -27,23 +27,6 @@
   }
 }
 
-// Reduced effects trade blur for denser tints and short shadows
-:root[data-effects="reduced"] {
-  @include tokens.reduced-light;
-}
-
-// Reduced tints for the dark theme
-:root[data-effects="reduced"][data-theme="dark"] {
-  @include tokens.reduced-dark;
-}
-
-// Reduced tints for a dark system theme
-@media (prefers-color-scheme: dark) {
-  :root[data-effects="reduced"][data-theme="system"] {
-    @include tokens.reduced-dark;
-  }
-}
-
 // Sky gradients for every weather, light and dark
 @include skies.sky-colors("light");
 
@@ -187,8 +170,7 @@ svg {
 // Paper is white, so a printed forecast uses the light tokens in any theme
 @media print {
   :root,
-  :root[data-theme],
-  :root[data-effects][data-theme] {
+  :root[data-theme] {
     @include tokens.light;
     @include tokens.reduced-light;
   }

@@ -14,14 +14,7 @@ vi.mock("next/navigation", () => ({
 
 describe("Header", () => {
   it("links home and offers search, location and settings", () => {
-    renderWithI18n(
-      <Header
-        locale="en"
-        preferences={{ theme: "system", units: "metric", effects: "auto" }}
-        effects={{ level: "reduced", device: "reduced" }}
-        t={t}
-      />,
-    );
+    renderWithI18n(<Header locale="en" preferences={{ theme: "system", units: "metric" }} t={t} />);
     const brand = screen.getByRole("link", { name: "Weather" });
     expect(brand).toHaveAttribute("href", "/en");
     expect(brand.querySelector("svg linearGradient")).toBeInTheDocument();

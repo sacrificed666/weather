@@ -14,10 +14,7 @@ Open **Settings** (the sliders button) and choose **°F, mph**. Pressure switche
 
 ### 🐢 Why does the sky stand still on my computer?
 
-On Windows, Linux and Android the app starts with **Reduced** effects: the sky and the weather icons stand still and no glass is blurred, because blurring the moving sky behind every card and control made scrolling stutter on many of these devices. Apple devices get the **Full** effects.
-
-> [!TIP]
-> Open **Settings** and choose **Effects: Full** to bring the moving sky back on a fast computer, or **Reduced** to calm it down on any device.
+The sky and the weather icons move on every device, unless the system asks for less motion: then they stand still. On Windows this is **Settings → Accessibility → Visual effects → Animation effects**, on a Mac **Reduce motion** in the accessibility settings.
 
 ### 🗣️ Why are some descriptions or city names not translated?
 

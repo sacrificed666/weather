@@ -17,16 +17,16 @@ The goal is **WCAG 2.2 AA**: the forecast works with a keyboard, reads well with
 
 Every control is a native element or follows an ARIA pattern exactly:
 
-| Control                  | Element                                                                                         | Keys                                                                              |
-| ------------------------ | ----------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
-| 🔎 City search           | ARIA 1.2 combobox with a listbox and `aria-activedescendant`                                    | Arrows to move, <kbd>Enter</kbd> to open, <kbd>Esc</kbd> to close, again to clear |
-| 📍 Use my location       | `button`                                                                                        | <kbd>Enter</kbd> or <kbd>Space</kbd>                                              |
-| ⚙️ Settings              | `button` that opens a native `<dialog popover>`                                                 | <kbd>Enter</kbd> to open, <kbd>Esc</kbd> or the close button to close             |
-| 🌗 Theme, units, effects | Radio groups inside a `fieldset` with a `legend`; Effects explains Auto with `aria-describedby` | <kbd>Tab</kbd> to the group, arrows to choose                                     |
-| 🌍 Language              | A list of links to the same place in every language                                             | <kbd>Tab</kbd>, <kbd>Enter</kbd>                                                  |
-| ⭐ Save a place          | Toggle `button` with `aria-pressed` and a name that never changes                               | <kbd>Enter</kbd> or <kbd>Space</kbd>                                              |
-| 🏷️ Saved places          | A link per place and a remove `button` per chip                                                 | <kbd>Tab</kbd>, <kbd>Enter</kbd>                                                  |
-| 🕒 Hourly forecast       | A focusable, labelled list that scrolls sideways on phones                                      | <kbd>Tab</kbd> to the list, arrows to scroll                                      |
+| Control            | Element                                                           | Keys                                                                              |
+| ------------------ | ----------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| 🔎 City search     | ARIA 1.2 combobox with a listbox and `aria-activedescendant`      | Arrows to move, <kbd>Enter</kbd> to open, <kbd>Esc</kbd> to close, again to clear |
+| 📍 Use my location | `button`                                                          | <kbd>Enter</kbd> or <kbd>Space</kbd>                                              |
+| ⚙️ Settings        | `button` that opens a native `<dialog popover>`                   | <kbd>Enter</kbd> to open, <kbd>Esc</kbd> or the close button to close             |
+| 🌗 Theme, units    | Radio groups inside a `fieldset` with a `legend`                  | <kbd>Tab</kbd> to the group, arrows to choose                                     |
+| 🌍 Language        | A list of links to the same place in every language               | <kbd>Tab</kbd>, <kbd>Enter</kbd>                                                  |
+| ⭐ Save a place    | Toggle `button` with `aria-pressed` and a name that never changes | <kbd>Enter</kbd> or <kbd>Space</kbd>                                              |
+| 🏷️ Saved places    | A link per place and a remove `button` per chip                   | <kbd>Tab</kbd>, <kbd>Enter</kbd>                                                  |
+| 🕒 Hourly forecast | A focusable, labelled list that scrolls sideways on phones        | <kbd>Tab</kbd> to the list, arrows to scroll                                      |
 
 Focus is always visible: a 2 px ring in `--color-focus` with an offset, drawn inside the hourly list so the card never clips it.
 

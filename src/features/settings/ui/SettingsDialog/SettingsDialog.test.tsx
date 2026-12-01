@@ -18,22 +18,18 @@ vi.mock("next/navigation", () => ({
 }));
 vi.mock("next/offline", () => ({ useOffline: () => offline.value }));
 
-// The effects group of the settings
-const effects = () => screen.getByRole("group", { hidden: true, name: "Effects" });
-
 describe("SettingsDialog", () => {
   beforeEach(() => {
     savePreference.mockClear();
     savePreference.mockImplementation(() => Promise.resolve());
     document.documentElement.removeAttribute("data-theme");
-    document.documentElement.removeAttribute("data-effects");
   });
 
   it("opens the settings panel from the toolbar button", () => {
     renderWithI18n(
       <>
         <SettingsButton />
-        <SettingsDialog preferences={{ theme: "system", units: "metric", effects: "auto" }} deviceEffects="reduced" />
+        <SettingsDialog preferences={{ theme: "system", units: "metric" }} />
       </>,
     );
     const button = screen.getByRole("button", { name: "Settings" });
@@ -44,9 +40,7 @@ describe("SettingsDialog", () => {
   });
 
   it("applies the theme at once and saves it", async () => {
-    const { user } = renderWithI18n(
-      <SettingsDialog preferences={{ theme: "system", units: "metric", effects: "auto" }} deviceEffects="reduced" />,
-    );
+    const { user } = renderWithI18n(<SettingsDialog preferences={{ theme: "system", units: "metric" }} />);
     const appearance = within(screen.getByRole("group", { hidden: true, name: "Appearance" }));
     expect(appearance.getByRole("radio", { hidden: true, name: "Auto" })).toBeChecked();
     await user.click(appearance.getByRole("radio", { hidden: true, name: "Dark" }));
@@ -54,21 +48,15 @@ describe("SettingsDialog", () => {
     expect(savePreference).toHaveBeenCalledWith("theme", "dark");
   });
 
-  it("puts back the saved theme and effects when saving fails", async () => {
+  it("puts back the saved theme when saving fails", async () => {
     savePreference.mockRejectedValue(new TypeError("Load failed"));
-    const { user } = renderWithI18n(
-      <SettingsDialog preferences={{ theme: "light", units: "metric", effects: "auto" }} deviceEffects="reduced" />,
-    );
+    const { user } = renderWithI18n(<SettingsDialog preferences={{ theme: "light", units: "metric" }} />);
     const appearance = within(screen.getByRole("group", { hidden: true, name: "Appearance" }));
     await user.click(appearance.getByRole("radio", { hidden: true, name: "Dark" }));
     await vi.waitFor(() => {
       expect(document.documentElement.dataset.theme).toBe("light");
     });
     expect(appearance.getByRole("radio", { hidden: true, name: "Light" })).toBeChecked();
-    await user.click(within(effects()).getByRole("radio", { hidden: true, name: "Full" }));
-    await vi.waitFor(() => {
-      expect(document.documentElement.dataset.effects).toBe("reduced");
-    });
   });
 
   it("keeps the browser bar colour in sync with the picked theme", async () => {
@@ -83,42 +71,24 @@ describe("SettingsDialog", () => {
       content: "#0a1020",
     });
     document.head.append(light, dark);
-    const { user, rerender } = renderWithI18n(
-      <SettingsDialog preferences={{ theme: "system", units: "metric", effects: "auto" }} deviceEffects="reduced" />,
-    );
+    const { user, rerender } = renderWithI18n(<SettingsDialog preferences={{ theme: "system", units: "metric" }} />);
     const appearance = within(screen.getByRole("group", { hidden: true, name: "Appearance" }));
     await user.click(appearance.getByRole("radio", { hidden: true, name: "Dark" }));
     expect([light.content, dark.content]).toEqual(["#0a1020", "#0a1020"]);
-    rerender(
-      <SettingsDialog preferences={{ theme: "dark", units: "metric", effects: "auto" }} deviceEffects="reduced" />,
-    );
+    rerender(<SettingsDialog preferences={{ theme: "dark", units: "metric" }} />);
     await user.click(appearance.getByRole("radio", { hidden: true, name: "Auto" }));
     expect([light.content, dark.content]).toEqual(["#dbe5f1", "#0a1020"]);
     light.remove();
     dark.remove();
   });
 
-  it("switches the effects at once, explains Auto and saves the choice", async () => {
-    const { user, rerender } = renderWithI18n(
-      <SettingsDialog preferences={{ theme: "system", units: "metric", effects: "auto" }} deviceEffects="reduced" />,
-    );
-    expect(effects()).toHaveAccessibleDescription("On this device: Reduced");
-    await user.click(within(effects()).getByRole("radio", { hidden: true, name: "Full" }));
-    expect(document.documentElement.dataset.effects).toBe("full");
-    expect(savePreference).toHaveBeenCalledWith("effects", "full");
-
-    rerender(
-      <SettingsDialog preferences={{ theme: "system", units: "metric", effects: "full" }} deviceEffects="reduced" />,
-    );
-    expect(effects()).not.toHaveAccessibleDescription();
-    await user.click(within(effects()).getByRole("radio", { hidden: true, name: "Auto" }));
-    expect(document.documentElement.dataset.effects).toBe("reduced");
+  it("offers no effects setting: the full effects are always on", () => {
+    renderWithI18n(<SettingsDialog preferences={{ theme: "system", units: "metric" }} />);
+    expect(screen.queryByRole("group", { hidden: true, name: "Effects" })).not.toBeInTheDocument();
   });
 
   it("saves units without touching the theme", async () => {
-    const { user } = renderWithI18n(
-      <SettingsDialog preferences={{ theme: "light", units: "metric", effects: "auto" }} deviceEffects="reduced" />,
-    );
+    const { user } = renderWithI18n(<SettingsDialog preferences={{ theme: "light", units: "metric" }} />);
     await user.click(screen.getByRole("radio", { hidden: true, name: "°F, mph" }));
     expect(savePreference).toHaveBeenCalledWith("units", "imperial");
     expect(document.documentElement).not.toHaveAttribute("data-theme");
@@ -127,9 +97,7 @@ describe("SettingsDialog", () => {
   it("links every language to the same place and remembers the choice", async () => {
     location.pathname = "/en";
     location.search = "city=Kyiv";
-    const { user } = renderWithI18n(
-      <SettingsDialog preferences={{ theme: "light", units: "metric", effects: "auto" }} deviceEffects="reduced" />,
-    );
+    const { user } = renderWithI18n(<SettingsDialog preferences={{ theme: "light", units: "metric" }} />);
     const ukrainian = screen.getByRole("link", { hidden: true, name: "Українська" });
     expect(ukrainian).toHaveAttribute("href", "/uk?city=Kyiv");
     expect(ukrainian).toHaveAttribute("hreflang", "uk");
@@ -145,7 +113,7 @@ describe("SettingsDialog", () => {
     renderWithI18n(
       <>
         <SettingsButton />
-        <SettingsDialog preferences={{ theme: "system", units: "imperial", effects: "auto" }} deviceEffects="reduced" />
+        <SettingsDialog preferences={{ theme: "system", units: "imperial" }} />
       </>,
       "uk",
     );

@@ -17,7 +17,7 @@ import WindCard from "@/features/forecast/ui/WindCard/WindCard";
 import { forecastSearch, type LocationQuery } from "@/features/places/model/location";
 import { describeForecast, forecastSchema } from "@/features/seo/model/seo";
 import JsonLd from "@/features/seo/ui/JsonLd/JsonLd";
-import { getEffects, getLocalization } from "@/features/settings/model/server";
+import { getLocalization } from "@/features/settings/model/server";
 import { homeHref } from "@/shared/i18n/locales";
 import { siteUrl } from "@/shared/lib/site";
 
@@ -32,8 +32,7 @@ const Forecast = async ({ query }: { query: LocationQuery | null }) => {
   if (!result.ok) return <ForecastError kind={result.failure} t={t} home={homeHref(locale)} />;
 
   const { forecast } = result;
-  const { level } = await getEffects();
-  const view = { forecast, t, format, animated: level === "full" };
+  const view = { forecast, t, format };
   const page = {
     ...describeForecast(forecast, t, format),
     path: `${homeHref(locale)}${forecastSearch(query, forecast.place)}`,

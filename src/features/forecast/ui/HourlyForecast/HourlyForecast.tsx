@@ -64,7 +64,7 @@ interface Hour {
 }
 
 // Now and the next hours with icons, temperatures and chances of rain
-const HourlyForecast = ({ forecast, t, format, animated, className }: ForecastViewProps) => {
+const HourlyForecast = ({ forecast, t, format, className }: ForecastViewProps) => {
   const { current, hourly, timezoneOffset } = forecast;
   const hours: Hour[] = [
     {
@@ -97,7 +97,6 @@ const HourlyForecast = ({ forecast, t, format, animated, className }: ForecastVi
               name={conditionIcon(hour.condition)}
               size={48}
               label={format.sentence(hour.condition.description)}
-              animated={animated}
             />
             <span className={styles.temperature}>{format.temperature(hour.temperature)}</span>
             <HourCurve

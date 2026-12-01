@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-import { choosePreference, endlessAnimations, KYIV, MAC_USER_AGENT, openSettings, WINDOWS_USER_AGENT } from "./helpers";
+import { choosePreference, endlessAnimations, KYIV, openSettings, WINDOWS_USER_AGENT } from "./helpers";
 
 test("shows the weather for the default city", async ({ page }) => {
   await page.goto("/en");
@@ -81,37 +81,20 @@ test("changes units and theme without leaving the page", async ({ page }) => {
 test.describe("on a Windows computer", () => {
   test.use({ userAgent: WINDOWS_USER_AGENT });
 
-  test("keeps the sky still where it could stutter and lets the visitor choose", async ({ page, browserName }) => {
-    // Without a GPU, WebKit on Linux paints the full effects too slowly to check
+  test("shows the living sky and animated icons, with no effects to pick", async ({ page, browserName }) => {
+    // WebKit on Linux runs with less motion, so its sky holds still
     test.skip(browserName === "webkit" && process.platform === "linux", "Chromium covers it on Linux");
     await page.goto("/en?city=Bangkok");
-    await expect(page.locator("html")).toHaveAttribute("data-effects", "reduced");
-    await expect(page.getByRole("img", { name: "Thunderstorm" }).first()).toHaveAttribute(
-      "src",
-      /^\/icons\/weather-static\/thunderstorms/u,
-    );
-    expect(await endlessAnimations(page)).toBe(0);
-
-    await openSettings(page);
-    await expect(page.getByRole("group", { name: "Effects" })).toHaveAccessibleDescription("On this device: Reduced");
-    await choosePreference(page, "Full");
-    await expect(page.locator("html")).toHaveAttribute("data-effects", "full");
-    await page.reload();
-    await expect(page.locator("html")).toHaveAttribute("data-effects", "full");
+    await expect(page.locator("html")).not.toHaveAttribute("data-effects");
     await expect(page.getByRole("img", { name: "Thunderstorm" }).first()).toHaveAttribute(
       "src",
       /^\/icons\/weather\/thunderstorms/u,
     );
-  });
-});
-
-test.describe("on an Apple device", () => {
-  test.use({ userAgent: MAC_USER_AGENT });
-
-  test("shows the living sky and animated icons", async ({ page }) => {
-    await page.goto("/en?city=Bangkok");
-    await expect(page.locator("html")).toHaveAttribute("data-effects", "full");
     expect(await endlessAnimations(page)).toBeGreaterThan(0);
+
+    await openSettings(page);
+    await expect(page.getByRole("group", { name: "Units" })).toBeVisible();
+    await expect(page.getByRole("group", { name: "Effects" })).toHaveCount(0);
   });
 });
 

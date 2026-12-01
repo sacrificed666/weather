@@ -36,7 +36,7 @@
 }
 
 .card {
-  @include glass($content: true);
+  @include glass;
   --skeleton-radius: calc(var(--radius-lg) - 1.25rem);
 
   display: grid;

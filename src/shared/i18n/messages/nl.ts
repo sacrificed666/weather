@@ -33,11 +33,6 @@ export const nl: Messages = {
   "settings.units": "Eenheden",
   "settings.units.metric": "°C, m/s",
   "settings.units.imperial": "°F, mph",
-  "settings.effects": "Effecten",
-  "settings.effects.auto": "Auto",
-  "settings.effects.full": "Volledig",
-  "settings.effects.reduced": "Beperkt",
-  "settings.effects.device": "Op dit apparaat: {mode}",
   "settings.language": "Taal",
   "settings.close": "Sluiten",
 

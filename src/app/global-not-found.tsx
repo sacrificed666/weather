@@ -3,7 +3,7 @@ import type { Metadata, Viewport } from "next";
 
 import { documentTitle } from "@/features/seo/model/seo";
 import { themeColorFor } from "@/features/settings/model/preferences";
-import { getEffects, getPreferences, getRequestLocalization } from "@/features/settings/model/server";
+import { getPreferences, getRequestLocalization } from "@/features/settings/model/server";
 import { homeHref } from "@/shared/i18n/locales";
 import Icon from "@/shared/ui/Icon/Icon";
 import Logo from "@/shared/ui/Logo/Logo";
@@ -36,9 +36,9 @@ export const generateViewport = async (): Promise<Viewport> => {
 
 // Not found page for addresses outside any language
 const GlobalNotFound = async () => {
-  const [{ locale, preferences, t }, effects] = await Promise.all([getRequestLocalization(), getEffects()]);
+  const { locale, preferences, t } = await getRequestLocalization();
   return (
-    <html lang={locale} className={montserrat.variable} data-theme={preferences.theme} data-effects={effects.level}>
+    <html lang={locale} className={montserrat.variable} data-theme={preferences.theme}>
       <body>
         <main className={styles.page}>
           <a className={styles.brand} href={homeHref(locale)}>

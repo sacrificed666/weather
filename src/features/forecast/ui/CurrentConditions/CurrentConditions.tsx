@@ -14,7 +14,7 @@ import type { ForecastViewProps } from "../props";
 import styles from "./CurrentConditions.module.scss";
 
 // The hero card: the place and the weather right now
-const CurrentConditions = ({ forecast, t, format, animated, className }: ForecastViewProps) => {
+const CurrentConditions = ({ forecast, t, format, className }: ForecastViewProps) => {
   const headingId = useId();
   const { place, current, daily, timezoneOffset, generatedAt } = forecast;
   const today = todayForecast(daily, current, timezoneOffset);
@@ -38,13 +38,7 @@ const CurrentConditions = ({ forecast, t, format, animated, className }: Forecas
       </div>
 
       <div className={styles.body}>
-        <WeatherIcon
-          className={styles.icon}
-          name={conditionIcon(current.condition)}
-          size={168}
-          animated={animated}
-          priority
-        />
+        <WeatherIcon className={styles.icon} name={conditionIcon(current.condition)} size={168} priority />
         <p className={styles.temperature}>
           <span className="visually-hidden">{t("current.title")}: </span>
           <CountText value={format.temperature(current.temperature)} />

@@ -17,32 +17,16 @@ import { createTranslator } from "@/shared/i18n/translate";
 import { createFormatter } from "@/shared/lib/format";
 import { isUnitSystem } from "@/shared/lib/units";
 
-import {
-  DEFAULT_PREFERENCES,
-  isEffects,
-  isTheme,
-  PREFERENCE_COOKIES,
-  resolveEffects,
-  type EffectsState,
-  type Preferences,
-} from "./preferences";
+import { DEFAULT_PREFERENCES, isTheme, PREFERENCE_COOKIES, type Preferences } from "./preferences";
 
 export const getPreferences = cache(async (): Promise<Preferences> => {
   const cookieStore = await cookies();
   const theme = cookieStore.get(PREFERENCE_COOKIES.theme)?.value;
   const units = cookieStore.get(PREFERENCE_COOKIES.units)?.value;
-  const effects = cookieStore.get(PREFERENCE_COOKIES.effects)?.value;
   return {
     theme: isTheme(theme) ? theme : DEFAULT_PREFERENCES.theme,
     units: isUnitSystem(units) ? units : DEFAULT_PREFERENCES.units,
-    effects: isEffects(effects) ? effects : DEFAULT_PREFERENCES.effects,
   };
-});
-
-export const getEffects = cache(async (): Promise<EffectsState> => {
-  const [preferences, requestHeaders] = await Promise.all([getPreferences(), headers()]);
-  const userAgent = requestHeaders.get("user-agent");
-  return { level: resolveEffects(preferences.effects, userAgent), device: resolveEffects("auto", userAgent) };
 });
 
 export const currentLocale = cache(async (): Promise<Locale> => {
