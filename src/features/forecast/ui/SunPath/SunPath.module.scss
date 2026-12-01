@@ -21,10 +21,14 @@
   stroke-dasharray: 4 6;
 }
 
-// The travelled part draws itself, then the sun appears where it ends
+// The travelled part draws itself, warm at the ends and golden at noon
 .travelled {
-  stroke: #ffb938;
   animation: travel 1.2s var(--ease-out) 0.3s backwards;
+}
+
+// The sky the sun has crossed glows faintly under the arc
+.daylight {
+  animation: rise-sun 0.6s var(--ease-out) 1s backwards;
 }
 
 // The arc draws itself from sunrise
@@ -100,7 +104,12 @@
   translate: 0 -50%;
 }
 
+// The length of the day on a soft golden pill under the times
 .note {
+  align-self: center;
+  padding: 0.3rem 0.8rem;
+  border-radius: var(--radius-full);
+  background: rgb(255 185 56 / 0.14);
   color: var(--color-text-secondary);
   font-size: 0.85rem;
   font-weight: 500;

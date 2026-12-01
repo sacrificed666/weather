@@ -1,3 +1,4 @@
+import { cx } from "@/shared/lib/cx";
 import { localDayKey } from "@/shared/lib/time";
 import Card from "@/shared/ui/Card/Card";
 import Icon from "@/shared/ui/Icon/Icon";
@@ -27,7 +28,7 @@ const DailyForecast = ({ forecast, t, format, animated, className }: ForecastVie
             const low = format.temperature(day.low);
             const high = format.temperature(day.high);
             return (
-              <li key={day.time} className={styles.day}>
+              <li key={day.time} className={cx(styles.day, isToday && styles.today)}>
                 <span className={styles.weekday}>
                   {isToday ? t("daily.today") : format.weekday(day.time, timezoneOffset)}
                 </span>

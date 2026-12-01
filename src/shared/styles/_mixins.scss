@@ -6,16 +6,24 @@ $breakpoints: (
   "lg": 1100px,
 );
 
+// The width of a breakpoint; a name that is not one stops the build
+@function breakpoint($name) {
+  @if not map.has-key($breakpoints, $name) {
+    @error "Unknown breakpoint #{$name}";
+  }
+  @return map.get($breakpoints, $name);
+}
+
 // Styles from a breakpoint up
 @mixin from($name) {
-  @media (width >= map.get($breakpoints, $name)) {
+  @media (width >= breakpoint($name)) {
     @content;
   }
 }
 
 // Styles below a breakpoint
 @mixin below($name) {
-  @media (width < map.get($breakpoints, $name)) {
+  @media (width < breakpoint($name)) {
     @content;
   }
 }
@@ -40,7 +48,7 @@ $breakpoints: (
 // A springy press for buttons
 @mixin pressable {
   transition:
-    scale var(--duration-fast) var(--ease-spring),
+    scale var(--duration-fast) var(--ease-out),
     background-color var(--duration-fast) ease,
     color var(--duration-fast) ease;
 
@@ -83,7 +91,7 @@ $breakpoints: (
   pointer-events: none;
 }
 
-// Frosted glass with its tint, blur, rim and shadow
+// Frosted glass with its tint, blur, rim and shadow, lit in its corner by its tone
 @mixin glass(
   $radius: var(--radius-lg),
   $tint: var(--glass-tint),
@@ -93,20 +101,75 @@ $breakpoints: (
 ) {
   position: relative;
   border-radius: $radius;
-  background: linear-gradient(170deg, var(--glass-sheen), transparent 40%), $tint;
+  background:
+    var(--glint, linear-gradient(transparent, transparent)),
+    radial-gradient(
+      70% 90% at 100% 0%,
+      rgb(var(--tone-rgb, var(--accent-rgb)) / var(--glow-strength)),
+      transparent 68%
+    ),
+    linear-gradient(170deg, var(--glass-sheen), transparent 40%), $tint;
   backdrop-filter: blur($blur) saturate(var(--glass-saturate));
   box-shadow:
     inset 0 1px 0 var(--glass-highlight),
     $shadow;
+  transition:
+    box-shadow var(--duration-fast) var(--ease-out),
+    --rim-tone var(--duration-base) var(--ease-out);
+
+  // Under a mouse the rim takes the card's tone and lights up where the pointer is
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      --rim-tone: 1;
+      --glint: radial-gradient(
+          20rem circle at var(--pointer-x, -999px) var(--pointer-y, -999px),
+          rgb(var(--tone-rgb, var(--accent-rgb)) / 0.1),
+          transparent 65%
+        )
+        fixed;
+    }
+
+    &:hover::before {
+      --spot: radial-gradient(
+          16rem circle at var(--pointer-x, -999px) var(--pointer-y, -999px),
+          rgb(var(--tone-rgb, var(--accent-rgb)) / 0.9),
+          transparent 70%
+        )
+        fixed;
+    }
+  }
 
   &::before {
     @include rim;
+    background:
+      var(--spot, linear-gradient(transparent, transparent)),
+      linear-gradient(
+        135deg,
+        rgb(var(--tone-rgb, var(--accent-rgb)) / calc(0.55 * var(--rim-tone))),
+        rgb(var(--tone-rgb, var(--accent-rgb)) / calc(0.2 * var(--rim-tone))) 55%,
+        rgb(var(--tone-rgb, var(--accent-rgb)) / calc(0.45 * var(--rim-tone)))
+      ),
+      linear-gradient(
+        160deg,
+        var(--glass-rim) 0%,
+        color-mix(in oklab, var(--glass-rim) 25%, transparent) 35%,
+        transparent 60%,
+        var(--glass-rim-shade) 100%
+      );
   }
 
-  // Reduced effects: flat glass without blur or masked rims
+  // Reduced effects: flat glass without blur, masked rims or the pointer's light
   :where(:root[data-effects="reduced"]) & {
+    --glint: linear-gradient(transparent, transparent);
+
     @if $content {
-      background: linear-gradient(170deg, var(--glass-sheen), transparent 40%), var(--glass-tint-content);
+      background:
+        radial-gradient(
+          70% 90% at 100% 0%,
+          rgb(var(--tone-rgb, var(--accent-rgb)) / var(--glow-strength)),
+          transparent 68%
+        ),
+        linear-gradient(170deg, var(--glass-sheen), transparent 40%), var(--glass-tint-content);
     }
 
     backdrop-filter: none;
@@ -137,6 +200,34 @@ $breakpoints: (
   }
 }
 
+// What is chosen: a soft fill and a fine edge of the accent, its words in the accent
+@mixin chosen {
+  background: rgb(var(--accent-rgb) / 0.16);
+  box-shadow:
+    inset 0 0 0 1px rgb(var(--accent-rgb) / 0.42),
+    inset 0 1px 0 var(--glass-highlight);
+  color: var(--color-accent);
+  font-weight: 700;
+}
+
+// The chosen look on glass: the glass stays, tinted and rimmed in the accent
+@mixin chosen-glass {
+  --rim-tone: 1;
+  --glint: linear-gradient(rgb(var(--accent-rgb) / 0.16), rgb(var(--accent-rgb) / 0.16));
+
+  color: var(--color-accent-deep);
+  font-weight: 700;
+
+  // Flat glass has no rim to light: an opaque tile, tinted and edged in the accent
+  :where(:root[data-effects="reduced"]) & {
+    background:
+      linear-gradient(rgb(var(--accent-rgb) / 0.16), rgb(var(--accent-rgb) / 0.16)), var(--glass-tint-content);
+    box-shadow:
+      inset 0 0 0 1px rgb(var(--accent-rgb) / 0.42),
+      inset 0 1px 0 var(--glass-highlight);
+  }
+}
+
 // The small caps label above a card
 @mixin section-label {
   display: flex;
@@ -157,5 +248,18 @@ $breakpoints: (
 @mixin hide-in-print {
   @media print {
     display: none;
+  }
+}
+
+// On touch screens a small control reaches further than it shows, toward a finger's size
+@mixin touch-reach($block: 0.5rem, $inline: 0.25rem) {
+  @media (pointer: coarse) {
+    position: relative;
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: (-$block) (-$inline);
+    }
   }
 }

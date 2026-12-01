@@ -1,6 +1,6 @@
 # 🎨 Design system
 
-The interface is a set of translucent **glass** cards floating over a **sky** that matches the weather in the city you are looking at. It shares its language with the other apps in this portfolio: Montserrat, soft specular rims, rounded concentric shapes and spring motion.
+The interface is a set of translucent **glass** cards floating over a **sky** that matches the weather in the city you are looking at. It shares its language with the other apps in this portfolio: Montserrat, soft specular rims, rounded concentric shapes, calm motion, and cards lit in the tone of their subject.
 
 ## 💡 Principles
 
@@ -97,6 +97,12 @@ The `glass()` mixin in `shared/styles/_mixins.scss` builds every surface from th
 
 Content surfaces (cards, the saved place chips, errors and the footer) pass `$content: true`, so they drop the blur for a denser `--glass-tint-content` when the effects are reduced. Small surfaces pass a lighter `$shadow`: the saved place chips use `--glass-shadow-small`, which fits inside the padding of their scrolling row instead of being cut off at its edges.
 
+The hourly forecast draws the temperature as one line through every hour: each hour draws its own piece, from halfway to the hour before, through its dot, to halfway to the next, so the pieces join into one line however far the hours scroll; the dots and the line take the colours of the daily ranges' scale (`temperatureColor`).
+
+The six detail tiles end in one kind of scale (`Metric` with `ZONES` from `features/forecast/model/insights.ts`): the range is cut into the stretches their words name, cut at the same thresholds as the words, each in its colour; the value's stretch is lit, the others step back, and a dot ringed in the stretch's colour slides to the value, as on the scale of air quality. The scale itself is `ZoneScale`, so the wind card shares it too, cut where a breeze turns fresh (5.5 m/s) and strong (10.8 m/s). Each pollutant of the air quality card is tinted in the colour of its own band on OpenWeather's index (`pollutantLevel`). Today in the daily forecast and the current hour wear the same soft accent band, and the sun path draws the day gone by from warm orange to gold with a faint glow under it. Anything that lights up under a mouse takes `--hover-fill`, a soft tint of the accent.
+
+Each card is lit in the tone of its subject, set by its icon in `Card`: the sun amber, wind teal, air quality green, humidity and precipitation blue, pressure violet, visibility and clouds a pale sky, the dew point warm and the daily forecast indigo (`--tone-*`). The tone fills a soft light in the card's top corner and the disc behind its icon; under a mouse the rim takes the tone and the glass lights up where the pointer is (`PointerGlow` writes `--pointer-x` and `--pointer-y`). Reduced effects keep the corner light and drop the pointer's.
+
 Overlays (search suggestions, the location message, settings, the offline notice) use `--glass-tint-overlay`, which is almost opaque. Chromium does not blur the contents of other glass cards behind a glass overlay, so a nearly solid overlay is the only way to keep it readable everywhere.
 
 > [!WARNING]
@@ -154,7 +160,7 @@ Tokens live in `shared/styles/_tokens.scss` as CSS custom properties, defined by
 | 🌡️ Temperature | `--temperature-cold` … `--temperature-hot`                                                                                                                                                                                                       |
 | 🍃 Air quality | `--air-1` (good, green) … `--air-5` (very poor, violet)                                                                                                                                                                                          |
 | ⭕ Shape       | `--radius-sm` 12 px, `--radius-md` 16 px, `--radius-lg` 24 px, `--radius-full`; inner radii `--radius-in-card` (24 px minus the 1.15 rem padding), `--radius-in-popup`, and `--radius-settings` (the language rows plus the padding around them) |
-| 🌊 Motion      | `--ease-out`, `--ease-spring`, `--duration-fast` 160 ms, `--duration-base` 280 ms, `--duration-slow` 600 ms                                                                                                                                      |
+| 🌊 Motion      | `--ease-out`, `--duration-fast` 160 ms, `--duration-base` 280 ms, `--duration-slow` 600 ms                                                                                                                                                       |
 | 📐 Layout      | `--layout-width` 76 rem, `--gutter`, `--header-height`                                                                                                                                                                                           |
 
 ## 📈 Charts
@@ -175,12 +181,12 @@ Every chart is a few lines of SVG drawn on the server with attributes only (no i
 | Detail bars           | Fill from the left once the tiles are in place                            |
 | Sun path              | The travelled part of the arc draws itself, then the sun fades in         |
 | Sky changes           | The new sky fades in over 600 ms                                          |
-| Buttons and chips     | Shrink to 94 % while pressed, on the spring curve                         |
+| Buttons and chips     | Shrink to 94 % while pressed and send a ring of light from the press      |
 | Saving a place        | The star pops in                                                          |
 | Suggestions, messages | Scale in from 97 % and slide down 4 px                                    |
 | Settings              | A popover that scales in from the top right, a sheet that rises on phones |
 
-`--ease-spring` is a `linear()` curve sampled from a damped spring. With `prefers-reduced-motion: reduce` every animation and transition lasts 1 ms, the sky stands still and the weather icons switch to their still versions.
+Every curve eases out (`--ease-out`); nothing springs or overshoots. With `prefers-reduced-motion: reduce` every animation and transition lasts 1 ms, the sky stands still and the weather icons switch to their still versions.
 
 ## ♿ Accessibility
 

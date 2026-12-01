@@ -5,7 +5,7 @@
 | Tool                            | Role                                                                  |
 | ------------------------------- | --------------------------------------------------------------------- |
 | ⚡ Vitest 5                     | Unit and component tests, configured in `vitest.config.ts`            |
-| 🌐 jsdom 30                     | Browser-like environment for component tests                          |
+| 🌐 jsdom 31                     | Browser-like environment for component tests                          |
 | 🐙 Testing Library + user-event | Rendering components and driving them like a user                     |
 | 🧩 jest-dom                     | Readable DOM assertions such as `toBeChecked()`                       |
 | 📊 `@vitest/coverage-v8`        | Coverage reports and thresholds                                       |

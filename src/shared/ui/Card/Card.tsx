@@ -15,13 +15,33 @@ interface CardProps {
   className?: string;
 }
 
-// A glass card with a labelled heading; compact for the small detail tiles
+// The tone of each card's subject, which lights its corner, rim and mark
+const TONE: Partial<Record<IconName, string>> = {
+  sunrise: "sun",
+  wind: "wind",
+  leaf: "air",
+  droplet: "rain",
+  umbrella: "rain",
+  gauge: "pressure",
+  eye: "sky",
+  cloud: "sky",
+  thermometer: "warm",
+  calendar: "calendar",
+};
+
+// A glass card lit in its subject's tone; compact for the small detail tiles
 const Card = ({ title, icon, children, compact = false, className }: CardProps) => {
   const headingId = useId();
   return (
-    <section className={cx(styles.card, compact && styles.compact, className)} aria-labelledby={headingId}>
+    <section
+      className={cx(styles.card, compact && styles.compact, className)}
+      data-tone={TONE[icon]}
+      aria-labelledby={headingId}
+    >
       <h2 className={styles.title} id={headingId}>
-        <Icon name={icon} size={15} />
+        <span aria-hidden className={styles.mark}>
+          <Icon name={icon} size={compact ? 12 : 13} />
+        </span>
         {title}
       </h2>
       {children}

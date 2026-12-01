@@ -10,6 +10,8 @@ import { getEffects, getLocalization, getPreferences } from "@/features/settings
 import I18nProvider from "@/shared/i18n/I18nProvider";
 import { isLocale, LOCALES } from "@/shared/i18n/locales";
 import { isIndexable, SITE, siteUrl } from "@/shared/lib/site";
+import PointerGlow from "@/shared/ui/PointerGlow/PointerGlow";
+import PressLight from "@/shared/ui/PressLight/PressLight";
 import Footer from "@/widgets/Footer/Footer";
 import Header from "@/widgets/Header/Header";
 
@@ -79,6 +81,8 @@ const LocaleLayout = async ({ children, params }: LayoutProps<"/[locale]">) => {
           <Footer t={t} />
           <OfflineNotice />
           <ServiceWorker />
+          <PointerGlow />
+          <PressLight />
         </I18nProvider>
       </body>
     </html>

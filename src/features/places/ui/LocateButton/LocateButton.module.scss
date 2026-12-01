@@ -17,7 +17,7 @@
   padding: 0.65rem 0.85rem;
   font-size: 0.875rem;
   font-weight: 500;
-  animation: appear var(--duration-base) var(--ease-spring);
+  animation: appear var(--duration-base) var(--ease-out);
 
   &[hidden] {
     display: none;

@@ -1,6 +1,7 @@
 import { cx } from "@/shared/lib/cx";
 import Card from "@/shared/ui/Card/Card";
 
+import { pollutantLevel } from "../../model/insights";
 import type { AirQuality, AirQualityIndex } from "../../model/types";
 import type { ForecastViewProps } from "../props";
 
@@ -15,7 +16,7 @@ const POLLUTANTS = [
   { key: "nitrogenDioxide", label: "NO₂" },
 ] as const satisfies readonly { key: keyof Omit<AirQuality, "index">; label: string }[];
 
-// Air quality index with advice and a five-step scale
+// Air quality index with advice, a five-step scale and each pollutant in its band
 const AirQualityCard = ({ forecast: { airQuality }, t, format, className }: ForecastViewProps) => (
   <Card className={cx(styles.card, className)} title={t("air.title")} icon="leaf">
     {airQuality === null ? (
@@ -44,7 +45,7 @@ const AirQualityCard = ({ forecast: { airQuality }, t, format, className }: Fore
             const value = airQuality[key];
             if (value === null) return null;
             return (
-              <div key={key} className={styles.pollutant}>
+              <div key={key} className={styles.pollutant} data-level={pollutantLevel(key, value)}>
                 <dt>{label}</dt>
                 <dd>
                   {format.number(value)} <span className={styles.unit}>µg/m³</span>
