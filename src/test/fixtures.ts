@@ -121,7 +121,6 @@ export const view = (overrides: Partial<Forecast> = {}) => ({
   forecast: { ...forecast, ...overrides },
   t,
   format: createFormatter("en-GB", "metric"),
-  animated: true,
 });
 
 // A fetch response with a JSON body

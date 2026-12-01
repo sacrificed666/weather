@@ -38,14 +38,14 @@ flowchart TB
 | ✨ Features | `src/features`            | One folder per capability with a `model/` and a `ui/`          | other features, shared |
 | 🧰 Shared   | `src/shared`              | Domain-agnostic HTTP client, helpers, UI primitives and styles | shared only            |
 
-| Feature            | Model                                                                                                            | UI                                                                                                              |
-| ------------------ | ---------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
-| 🌦️ `forecast`      | `getForecast()`, response parsers, daily aggregation, condition icons and skies, insights, domain types          | `CurrentConditions`, `HourlyForecast`, `DailyForecast`, nine detail cards, `Sky`, `LocalClock`, skeleton, error |
-| 📍 `places`        | `Place`, URL locations, geocoding, saved and recent places                                                       | `CitySearch`, `LocateButton`, `SavePlaceButton`, `SavedPlaces`                                                  |
-| ⚙️ `settings`      | Theme, units and effects in cookies, the `savePreference` server action, the route language, `getLocalization()` | `SettingsMenu`                                                                                                  |
-| 📴 `notifications` | `offlinePage()`: the offline page of the service worker with its own CSP                                         | `OfflineNotice`, `ServiceWorker`                                                                                |
-| 🌍 `i18n`          | Locales, `negotiateLocale()`, path helpers, message catalogs, `createTranslator()`, `useI18n()`                  | `I18nProvider`                                                                                                  |
-| 🔎 `seo`           | `alternates()`, `social()`, `documentTitle()`, `describeForecast()`, JSON-LD schemas, share card assets          | `JsonLd`                                                                                                        |
+| Feature            | Model                                                                                                   | UI                                                                                                              |
+| ------------------ | ------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| 🌦️ `forecast`      | `getForecast()`, response parsers, daily aggregation, condition icons and skies, insights, domain types | `CurrentConditions`, `HourlyForecast`, `DailyForecast`, nine detail cards, `Sky`, `LocalClock`, skeleton, error |
+| 📍 `places`        | `Place`, URL locations, geocoding, saved and recent places                                              | `CitySearch`, `LocateButton`, `SavePlaceButton`, `SavedPlaces`                                                  |
+| ⚙️ `settings`      | Theme and units in cookies, the `savePreference` server action, the route language, `getLocalization()` | `SettingsMenu`                                                                                                  |
+| 📴 `notifications` | `offlinePage()`: the offline page of the service worker with its own CSP                                | `OfflineNotice`, `ServiceWorker`                                                                                |
+| 🌍 `i18n`          | Locales, `negotiateLocale()`, path helpers, message catalogs, `createTranslator()`, `useI18n()`         | `I18nProvider`                                                                                                  |
+| 🔎 `seo`           | `alternates()`, `social()`, `documentTitle()`, `describeForecast()`, JSON-LD schemas, share card assets | `JsonLd`                                                                                                        |
 
 ## 🔀 Request flow
 
@@ -186,18 +186,16 @@ sequenceDiagram
   Next-->>Menu: re-rendered layout and page in one round trip
 ```
 
-| Cookie            | Values                                         | Default                              |
-| ----------------- | ---------------------------------------------- | ------------------------------------ |
-| `weather-theme`   | `system`, `light`, `dark`                      | `system`                             |
-| `weather-units`   | `metric`, `imperial`                           | `metric`                             |
-| `weather-effects` | `auto`, `full`, `reduced`                      | `auto`                               |
-| `weather-locale`  | `en`, `uk`, `de`, `es`, `fr`, `it`, `nl`, `pl` | The best match for `Accept-Language` |
+| Cookie           | Values                                         | Default                              |
+| ---------------- | ---------------------------------------------- | ------------------------------------ |
+| `weather-theme`  | `system`, `light`, `dark`                      | `system`                             |
+| `weather-units`  | `metric`, `imperial`                           | `metric`                             |
+| `weather-locale` | `en`, `uk`, `de`, `es`, `fr`, `it`, `nl`, `pl` | The best match for `Accept-Language` |
 
-- 🍪 Theme, units and effects are saved by the server action in `HttpOnly`, `SameSite=Lax` cookies, `Secure` when the page came over HTTPS, for a year. Next.js fills in `x-forwarded-proto` when no proxy sends it, so a plain `http://localhost` keeps its settings in browsers that refuse secure cookies there. Unknown names and values are ignored, so a crafted request cannot store anything else.
+- 🍪 Theme and units are saved by the server action in `HttpOnly`, `SameSite=Lax` cookies, `Secure` when the page came over HTTPS, for a year. Next.js fills in `x-forwarded-proto` when no proxy sends it, so a plain `http://localhost` keeps its settings in browsers that refuse secure cookies there. Unknown names and values are ignored, so a crafted request cannot store anything else.
 - 🌍 The language is the address. The language links in the settings point to the same place in another language and write `weather-locale` in the browser when clicked, so the next visit to an address without a language opens it. The proxy only reads the cookie to redirect; a shared `/de` link never changes it.
-- 🖥️ `getPreferences()`, `currentLocale()`, `getLocalization()` and `getEffects()` are wrapped in React's `cache()`, so the layout, the page and the metadata read them once per request.
+- 🖥️ `getPreferences()`, `currentLocale()` and `getLocalization()` are wrapped in React's `cache()`, so the layout, the page and the metadata read them once per request.
 - 🎨 Because the server knows the theme, `<html data-theme>` is correct in the first byte: there is no inline theme script and no flash.
-- ⚡ `getEffects()` resolves the effects level from the `weather-effects` cookie and the request's `User-Agent` (Auto means Full on Apple devices and Reduced elsewhere), writes it to `<html data-effects>` and tells the `Forecast` widget and the header whether `WeatherIcon` should load the animated or the still Meteocons. See [Design system](./design.md#-effects-and-performance).
 
 ## ⭐ Saved and recent places
 

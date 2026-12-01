@@ -6,28 +6,19 @@ interface WeatherIconProps {
   label?: string;
   loading?: "eager" | "lazy";
   priority?: boolean;
-  animated?: boolean;
   className?: string;
 }
 
 // The animated or the still version of a weather icon
 const iconPath = (name: string, animated: boolean) => `/icons/${animated ? "weather" : "weather-static"}/${name}.svg`;
 
-// A weather icon, still when the effects are reduced
-const WeatherIcon = ({
-  name,
-  size,
-  label,
-  loading = "lazy",
-  priority = false,
-  animated = true,
-  className,
-}: WeatherIconProps) => {
-  // The icon itself, still or animated
+// An animated weather icon, still for less motion
+const WeatherIcon = ({ name, size, label, loading = "lazy", priority = false, className }: WeatherIconProps) => {
+  // The animated icon itself
   const image = (
     <img
       className={className}
-      src={iconPath(name, animated)}
+      src={iconPath(name, true)}
       width={size}
       height={size}
       alt={label ?? ""}
@@ -37,7 +28,6 @@ const WeatherIcon = ({
       draggable={false}
     />
   );
-  if (!animated) return image;
   return (
     <picture className={styles.picture}>
       <source srcSet={iconPath(name, false)} media="(prefers-reduced-motion: reduce)" />

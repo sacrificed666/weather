@@ -33,11 +33,6 @@ export const cs: Messages = {
   "settings.units": "Jednotky",
   "settings.units.metric": "°C, m/s",
   "settings.units.imperial": "°F, mph",
-  "settings.effects": "Efekty",
-  "settings.effects.auto": "Auto",
-  "settings.effects.full": "Plné",
-  "settings.effects.reduced": "Omezené",
-  "settings.effects.device": "Na tomto zařízení: {mode}",
   "settings.language": "Jazyk",
   "settings.close": "Zavřít",
 

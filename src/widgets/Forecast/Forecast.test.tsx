@@ -21,11 +21,10 @@ vi.mock("@/features/settings/model/server", async () => {
     getLocalization: () =>
       Promise.resolve({
         locale: "en",
-        preferences: { theme: "system", units: "metric", effects: "auto" },
+        preferences: { theme: "system", units: "metric" },
         t: translate,
         format,
       }),
-    getEffects: () => Promise.resolve({ level: "full", device: "full" }),
   };
 });
 

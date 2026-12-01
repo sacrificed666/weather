@@ -4,6 +4,10 @@ All notable changes to Weather are documented here. The format follows [Keep a C
 
 ## [Unreleased]
 
+### Removed
+
+- ⚡ The **Effects** setting and its `weather-effects` cookie: every device gets the moving sky, the animated weather icons and the blurred glass. Reduced motion in the system still stills the sky and the icons, and reduced transparency or more contrast swap the blur for a solid tint.
+
 ## [1.1.0] - 2026-12-01
 
 ### Changed

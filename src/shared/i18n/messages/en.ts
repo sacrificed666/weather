@@ -31,11 +31,6 @@ export const en = {
   "settings.units": "Units",
   "settings.units.metric": "°C, m/s",
   "settings.units.imperial": "°F, mph",
-  "settings.effects": "Effects",
-  "settings.effects.auto": "Auto",
-  "settings.effects.full": "Full",
-  "settings.effects.reduced": "Reduced",
-  "settings.effects.device": "On this device: {mode}",
   "settings.language": "Language",
   "settings.close": "Close",
 

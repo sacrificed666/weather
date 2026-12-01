@@ -6,7 +6,7 @@ import OfflineNotice from "@/features/notifications/ui/OfflineNotice/OfflineNoti
 import ServiceWorker from "@/features/notifications/ui/ServiceWorker/ServiceWorker";
 import { social } from "@/features/seo/model/seo";
 import { themeColorFor } from "@/features/settings/model/preferences";
-import { getEffects, getLocalization, getPreferences } from "@/features/settings/model/server";
+import { getLocalization, getPreferences } from "@/features/settings/model/server";
 import I18nProvider from "@/shared/i18n/I18nProvider";
 import { isLocale, LOCALES } from "@/shared/i18n/locales";
 import { isIndexable, SITE, siteUrl } from "@/shared/lib/site";
@@ -63,18 +63,18 @@ export const generateViewport = async (): Promise<Viewport> => {
   };
 };
 
-// The document shell: theme, effects, header, content and footer
+// The document shell: theme, header, content and footer
 const LocaleLayout = async ({ children, params }: LayoutProps<"/[locale]">) => {
   if (!isLocale((await params).locale)) notFound();
-  const [{ locale, preferences, messages, t }, effects] = await Promise.all([getLocalization(), getEffects()]);
+  const { locale, preferences, messages, t } = await getLocalization();
   return (
-    <html lang={locale} className={montserrat.variable} data-theme={preferences.theme} data-effects={effects.level}>
+    <html lang={locale} className={montserrat.variable} data-theme={preferences.theme}>
       <body>
         <I18nProvider locale={locale} messages={messages}>
           <a className="skip-link" href="#forecast">
             {t("app.skip")}
           </a>
-          <Header locale={locale} preferences={preferences} effects={effects} t={t} />
+          <Header locale={locale} preferences={preferences} t={t} />
           <main className={styles.main} id="forecast" tabIndex={-1}>
             {children}
           </main>

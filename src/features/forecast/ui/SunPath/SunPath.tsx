@@ -25,13 +25,7 @@ const sunPosition = (share: number) => {
 };
 
 // Sunrise, sunset and the sun's path over the day
-const SunPath = ({
-  forecast: { current, timezoneOffset, generatedAt },
-  t,
-  format,
-  animated,
-  className,
-}: ForecastViewProps) => {
+const SunPath = ({ forecast: { current, timezoneOffset, generatedAt }, t, format, className }: ForecastViewProps) => {
   const { sunrise, sunset } = current;
   const share = sunrise !== null && sunset !== null ? daylightProgress(generatedAt, sunrise, sunset) : null;
   const sun = share === null ? null : sunPosition(share);
@@ -92,14 +86,14 @@ const SunPath = ({
           <dl className={styles.times}>
             <div className={styles.time}>
               <dt>
-                <WeatherIcon className={styles.icon} name="sunrise" size={32} animated={animated} />
+                <WeatherIcon className={styles.icon} name="sunrise" size={32} />
                 {t("sun.sunrise")}
               </dt>
               <dd>{format.time(sunrise, timezoneOffset)}</dd>
             </div>
             <div className={styles.time}>
               <dt>
-                <WeatherIcon className={styles.icon} name="sunset" size={32} animated={animated} />
+                <WeatherIcon className={styles.icon} name="sunset" size={32} />
                 {t("sun.sunset")}
               </dt>
               <dd>{format.time(sunset, timezoneOffset)}</dd>

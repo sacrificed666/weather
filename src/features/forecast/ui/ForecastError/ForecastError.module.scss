@@ -1,7 +1,7 @@
 @use "@/shared/styles/mixins" as *;
 
 .error {
-  @include glass($content: true);
+  @include glass;
 
   display: grid;
   justify-items: center;

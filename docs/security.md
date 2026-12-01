@@ -113,7 +113,7 @@ React escapes every string it renders. The only `dangerouslySetInnerHTML` is the
 
 ## 🍪 Cookies and privacy
 
-- The theme, units and effects cookies are written by the server action: `HttpOnly`, `SameSite=Lax`, `Secure` when the request came over HTTPS (a proxy in front of a Docker image should send `X-Forwarded-Proto: https`). The language cookie is written by the language links in the browser with `SameSite=Lax` (and `Secure` over HTTPS), because it only tells the proxy where to redirect. Each contains one value from a fixed list, and anything else is ignored.
+- The theme and units cookies are written by the server action: `HttpOnly`, `SameSite=Lax`, `Secure` when the request came over HTTPS (a proxy in front of a Docker image should send `X-Forwarded-Proto: https`). The language cookie is written by the language links in the browser with `SameSite=Lax` (and `Secure` over HTTPS), because it only tells the proxy where to redirect. Each contains one value from a fixed list, and anything else is ignored.
 - Saved and recent places never leave the browser.
 - Your position is rounded to about a kilometre before it becomes part of the URL, and the app asks for it only when you press **Use my location**.
 - There are no analytics, no third-party scripts and no requests from the browser to other origins.

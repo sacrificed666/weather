@@ -2,7 +2,7 @@ import Link from "next/link";
 
 import CitySearch from "@/features/places/ui/CitySearch/CitySearch";
 import LocateButton from "@/features/places/ui/LocateButton/LocateButton";
-import type { EffectsState, Preferences } from "@/features/settings/model/preferences";
+import type { Preferences } from "@/features/settings/model/preferences";
 import SettingsButton from "@/features/settings/ui/SettingsButton/SettingsButton";
 import SettingsDialog from "@/features/settings/ui/SettingsDialog/SettingsDialog";
 import { homeHref, type Locale } from "@/shared/i18n/locales";
@@ -14,12 +14,11 @@ import styles from "./Header.module.scss";
 interface HeaderProps {
   locale: Locale;
   preferences: Preferences;
-  effects: EffectsState;
   t: Translate;
 }
 
 // Logo, city search, location and settings
-const Header = ({ locale, preferences, effects, t }: HeaderProps) => (
+const Header = ({ locale, preferences, t }: HeaderProps) => (
   <header className={styles.header}>
     <div className={styles.bar}>
       <Link className={styles.brand} href={homeHref(locale)} aria-label={t("app.name")}>
@@ -30,7 +29,7 @@ const Header = ({ locale, preferences, effects, t }: HeaderProps) => (
       <div className={styles.actions}>
         <LocateButton />
         <SettingsButton />
-        <SettingsDialog preferences={preferences} deviceEffects={effects.device} />
+        <SettingsDialog preferences={preferences} />
       </div>
     </div>
   </header>
