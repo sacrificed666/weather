@@ -6,6 +6,10 @@
   --color-text-secondary: rgb(10 18 36 / 0.74);
   --color-text-tertiary: rgb(10 18 36 / 0.62);
   --color-accent: #0062cc;
+  // Accent words on glass over the sky, deeper so they keep 4.5:1
+  --color-accent-deep: #004a9e;
+  --accent-rgb: 0 98 204;
+  --glow-strength: 0.14;
   --color-accent-soft: rgb(0 122 255 / 0.14);
   --color-on-accent: #ffffff;
   --color-separator: rgb(10 18 36 / 0.1);
@@ -42,6 +46,9 @@
   --color-text-secondary: rgb(232 238 252 / 0.78);
   --color-text-tertiary: rgb(232 238 252 / 0.64);
   --color-accent: #6cb6ff;
+  --color-accent-deep: #a6d4ff;
+  --accent-rgb: 108 182 255;
+  --glow-strength: 0.16;
   --color-accent-soft: rgb(108 182 255 / 0.18);
   --color-on-accent: #04162c;
   --color-separator: rgb(255 255 255 / 0.12);
@@ -100,6 +107,16 @@
 @mixin shared {
   --font-sans: var(--font-montserrat), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
+  // The light in each card's corner, by what the card is about
+  --tone-sun: 255 184 64;
+  --tone-wind: 92 208 196;
+  --tone-air: 124 208 112;
+  --tone-rain: 108 170 255;
+  --tone-pressure: 172 144 255;
+  --tone-sky: 150 178 220;
+  --tone-warm: 255 138 112;
+  --tone-calendar: 136 156 255;
+
   --radius-sm: 0.75rem;
   --radius-md: 1rem;
   --radius-lg: 1.5rem;
@@ -113,26 +130,10 @@
   --glass-blur: 22px;
   --glass-blur-thick: 32px;
 
+  // Under the pointer a control takes a breath of the accent, as in Finance
+  --hover-fill: rgb(var(--accent-rgb) / 0.13);
+
   --ease-out: cubic-bezier(0.22, 0.68, 0.24, 1);
-  --ease-spring: linear(
-    0,
-    0.009,
-    0.035 2.1%,
-    0.141 4.4%,
-    0.723 12.9%,
-    0.938 16.7%,
-    1.017,
-    1.077 22.4%,
-    1.121 25.4%,
-    1.14 28.4%,
-    1.133 31.7%,
-    1.104 35.5%,
-    1.035 43.6%,
-    1.005 48.5%,
-    0.988 54.6%,
-    0.993 73.8%,
-    1
-  );
   --duration-fast: 160ms;
   --duration-base: 280ms;
   --duration-slow: 600ms;

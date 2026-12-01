@@ -29,7 +29,7 @@ describe("GET /offline/[locale]", () => {
     expect(response.headers.get("x-robots-tag")).toBe("noindex");
     const html = await response.text();
     expect(html).toContain('<html lang="uk">');
-    expect(html).toContain("<h1>Немає зв'язку</h1>");
+    expect(html).toContain("<h1>Немає зв’язку</h1>");
   });
 
   it("answers unknown languages with 404", async () => {

@@ -1,34 +1,31 @@
 import type { ReactNode } from "react";
 
+import CountText from "@/shared/ui/CountText/CountText";
+
+import type { Zone } from "../../model/insights";
+import ZoneScale from "../ZoneScale/ZoneScale";
+
 import styles from "./Metric.module.scss";
 
 interface MetricProps {
   value: string;
   unit?: string;
-  share: number;
+  // Where the value sits on its scale, from 0 to 1, and the scale's stretches
+  at: number;
+  zones: readonly Zone[];
   children: ReactNode;
 }
 
-// The smallest filled part that still reads as a bar
-const MIN_FILL = 0.04;
-
-// A large value with its unit, a short note and a meter for the value
-const Metric = ({ value, unit, share, children }: MetricProps) => {
-  const fill = share > 0 ? Math.max(share, MIN_FILL) : 0;
-
-  return (
-    <>
-      <p className={styles.value}>
-        {value}
-        {unit && <span className={styles.unit}> {unit}</span>}
-      </p>
-      <p className={styles.note}>{children}</p>
-      <svg className={styles.meter} aria-hidden="true">
-        <rect className={styles.track} width="100%" height="100%" rx="3" />
-        {fill > 0 && <rect className={styles.fill} width={`${(fill * 100).toFixed(1)}%`} height="100%" rx="3" />}
-      </svg>
-    </>
-  );
-};
+// A large value with its unit, the word for its stretch and the scale it sits on
+const Metric = ({ value, unit, at, zones, children }: MetricProps) => (
+  <>
+    <p className={styles.value}>
+      <CountText value={value} />
+      {unit && <span className={styles.unit}> {unit}</span>}
+    </p>
+    <p className={styles.note}>{children}</p>
+    <ZoneScale className={styles.scale} at={at} zones={zones} />
+  </>
+);
 
 export default Metric;

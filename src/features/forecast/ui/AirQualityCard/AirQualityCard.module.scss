@@ -89,6 +89,10 @@ $levels: var(--air-1), var(--air-2), var(--air-3), var(--air-4), var(--air-5);
     color: list.nth($levels, $index);
     background: list.nth($levels, $index);
   }
+
+  .pollutant[data-level="#{$index}"] {
+    --level: #{list.nth($levels, $index)};
+  }
 }
 
 .pollutants {
@@ -105,18 +109,34 @@ $levels: var(--air-1), var(--air-2), var(--air-3), var(--air-4), var(--air-5);
   }
 }
 
+// Each pollutant tinted in the colour of the band its own amount falls in
 .pollutant {
+  --level: var(--color-text-tertiary);
+
   display: grid;
   gap: 0.1rem;
   min-inline-size: 0;
   padding: 0.45rem 0.5rem;
   border-radius: var(--radius-in-card);
-  background: var(--color-fill);
+  background: color-mix(in oklab, var(--level) 12%, var(--color-fill));
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--level) 26%, transparent);
 
   dt {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
     color: var(--color-text-secondary);
     font-size: 0.75rem;
     font-weight: 700;
+
+    &::before {
+      content: "";
+      flex: none;
+      inline-size: 0.4rem;
+      block-size: 0.4rem;
+      border-radius: 50%;
+      background: var(--level);
+    }
   }
 
   dd {

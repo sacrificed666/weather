@@ -20,7 +20,7 @@ test("shows its own page when a reload fails offline and returns once online", a
   await expect.poll(() => page.evaluate(async () => Boolean(await caches.match("/offline/uk")))).toBe(true);
   await context.setOffline(true);
   await page.reload();
-  const offline = page.getByRole("heading", { level: 1, name: "Немає зв'язку" });
+  const offline = page.getByRole("heading", { level: 1, name: "Немає зв’язку" });
   await expect(offline).toBeVisible();
   await expect(page.getByRole("link", { name: "Спробувати ще" })).toBeVisible();
   await context.setOffline(false);

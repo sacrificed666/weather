@@ -9,7 +9,7 @@ export const cs: Messages = {
   "app.skip": "Přejít na předpověď",
 
   "search.label": "Hledat město",
-  "search.placeholder": "Hledat město",
+  "search.placeholder": "Hledat město…",
   "search.submit": "Hledat",
   "search.clear": "Vymazat",
   "search.loading": "Hledání…",
