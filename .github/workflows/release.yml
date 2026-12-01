@@ -107,7 +107,10 @@ jobs:
           provenance: mode=max
           sbom: true
           secret-files: env=${{ runner.temp }}/app.env
-          cache-from: type=gha,scope=release-${{ matrix.arch }}
+          # The layers of the image CI checks are a head start for the same platform
+          cache-from: |
+            type=gha,scope=release-${{ matrix.arch }}
+            type=gha,scope=runtime
           cache-to: type=gha,scope=release-${{ matrix.arch }},mode=max
 
       - name: 🧹 Docker | Remove the build settings
