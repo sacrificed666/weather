@@ -22,7 +22,6 @@ interface SegmentedControlProps<Value extends string> {
   options: readonly SegmentedOption<Value>[];
   onChange: (value: Value) => void;
   name?: string;
-  description?: string;
   hideLabel?: boolean;
   className?: string;
 }
@@ -34,14 +33,12 @@ const SegmentedControl = <Value extends string>({
   options,
   onChange,
   name,
-  description,
   hideLabel = false,
   className,
 }: SegmentedControlProps<Value>) => {
   const generatedName = useId();
-  const descriptionId = useId();
   return (
-    <fieldset className={cx(styles.control, className)} aria-describedby={description ? descriptionId : undefined}>
+    <fieldset className={cx(styles.control, className)}>
       <legend className={hideLabel ? "visually-hidden" : styles.legend}>{label}</legend>
       <div className={styles.track}>
         {options.map((option) => (
@@ -59,11 +56,6 @@ const SegmentedControl = <Value extends string>({
           </label>
         ))}
       </div>
-      {description ? (
-        <p className={styles.description} id={descriptionId}>
-          {description}
-        </p>
-      ) : null}
     </fieldset>
   );
 };
