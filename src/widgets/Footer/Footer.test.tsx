@@ -15,7 +15,7 @@ describe("Footer", () => {
       "href",
       "https://github.com/sacrificed666/weather",
     );
-    expect(screen.getByRole("link", { name: /^v1\.0\.0/ })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: /^v1\.1\.0/ })).toHaveAttribute(
       "href",
       "https://github.com/sacrificed666/weather/blob/main/CHANGELOG.md",
     );

@@ -4,6 +4,8 @@ All notable changes to Weather are documented here. The format follows [Keep a C
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-01
+
 ### Changed
 
 - 📱 The city search uses 16 px text on touch screens, so iOS no longer zooms into it, and the cross of a saved city and the city chips reach a finger's size.
@@ -61,5 +63,6 @@ The first release.
 - 🪝 Git hooks and CI checks for formatting, one-line comments, em and en dashes, Conventional Commits and pull request titles.
 - 🛠️ A Makefile with a coloured, grouped `make help`: setup that creates `.env` from `.env.example`, the dev server, checks, end-to-end tests, every Docker environment and a sync of the files the three apps share.
 
-[Unreleased]: https://github.com/sacrificed666/weather/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/sacrificed666/weather/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/sacrificed666/weather/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/sacrificed666/weather/releases/tag/v1.0.0

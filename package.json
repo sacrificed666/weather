@@ -1,6 +1,6 @@
 {
   "name": "weather",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "A fast, private weather dashboard built with Next.js server components and OpenWeatherMap.",
   "homepage": "https://weather.sacrificed.me",
