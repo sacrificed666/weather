@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 
 # Node.js on Alpine, pinned by digest; shared by every stage
-FROM node:26.10-alpine@sha256:0b36e8c136b94cd4fcf02188228e76c31ad5872eef3fec8cbd2eee500cfd9e80 AS base
+FROM node:26.15-alpine@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33 AS base
 WORKDIR /app
 ENV NEXT_TELEMETRY_DISABLED=1
 
